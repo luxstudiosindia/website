@@ -1,1 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUX Studios India | Screens, Stages, and Digital Frontiers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #080b12;
+      --bg-navy: #0e1320;
+      --card-bg: #111726;
+      --gold: #d9b145;
+      --gold-bright: #f0ca5e;
+      --gold-dim: rgba(217, 177, 69, 0.35);
+      --text-white: #f8fafc;
+      --text-muted: #94a3b8;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Navigation Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 11, 18, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(217, 177, 69, 0.22);
+      padding: 0.85rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--gold);
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+    }
+
+    .brand-logo svg {
+      width: 28px;
+      height: 22px;
+      margin-bottom: 2px;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+      color: var(--gold-bright);
+    }
+
+    .brand-sub {
+      font-size: 0.58rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold-bright);
+    }
+
+    .nav-dot {
+      color: var(--gold);
+      font-size: 0.75rem;
+      user-select: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-outline {
+      background: rgba(17, 23, 38, 0.85);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--text-white);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5be53, #c4982c);
+      color: #0b0f19;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(217, 177, 69, 0.25);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section with 4-Panel Collage */
+    .hero {
+      position: relative;
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(217, 177, 69, 0.2);
+    }
+
+    .hero-collage {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 0;
+    }
+
+    .hero-panel {
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.38) contrast(1.08);
+      border-right: 2px solid rgba(217, 177, 69, 0.35);
+    }
+
+    .hero-panel:last-child {
+      border-right: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(8, 11, 18, 0.45) 0%, rgba(8, 11, 18, 0.92) 95%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .award-pill {
+      display: inline-block;
+      background: rgba(14, 19, 32, 0.85);
+      border: 1px solid var(--gold-dim);
+      color: #f1f5f9;
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.3rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(180deg, #f7dc79 0%, #c89b2b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.08;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(1rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-locations {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 1.65rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta .btn {
+      padding: 0.75rem 1.4rem;
+      font-size: 0.78rem;
+    }
+
+    /* Section Divider */
+    .wings-section {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 2.25rem 1.75rem 3rem;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    }
+
+    .section-divider span {
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* 5-Column Core Wings Grid */
+    .wings-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.15rem;
+    }
+
+    .wing-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .wing-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .wing-label {
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .wing-media {
+      position: relative;
+      height: 150px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+    }
+
+    .wing-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .wing-card:hover .wing-media img {
+      transform: scale(1.05);
+    }
+
+    .wing-badge {
+      position: absolute;
+      left: 0.5rem;
+      bottom: 0.5rem;
+      right: 0.5rem;
+      background: rgba(15, 20, 34, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .wing-card h3 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.3px;
+    }
+
+    .wing-card p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .wing-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .wing-btn:hover {
+      border-color: var(--gold-bright);
+      background: rgba(217, 177, 69, 0.12);
+      color: var(--gold-bright);
+    }
+
+    /* Studio Impact & Ticker Footer */
+    .impact-bar {
+      background: var(--bg-navy);
+      border-top: 1px solid var(--gold-dim);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .impact-title {
+      color: var(--gold-bright);
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .impact-stat strong {
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .ticker-bar {
+      background: #06090f;
+      padding: 0.65rem 1.5rem;
+      text-align: center;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .ticker-bar span {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card-bg);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 1.75rem;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--gold-bright);
+    }
+
+    .modal-box h3 {
+      color: var(--gold-bright);
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .modal-list {
+      margin: 1rem 0 1.25rem 1.25rem;
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      line-height: 1.7;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1200px) {
+      .wings-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 0.8rem 1.1rem;
+      }
+      .hero-collage {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .wings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <a href="#" class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 36 28" fill="none" stroke="#f0ca5e" stroke-width="2">
+          <polygon points="8,2 28,2 34,10 18,26 2,10" />
+          <line x1="2" y1="10" x2="34" y2="10" />
+          <polyline points="11,2 18,10 25,2" />
+          <polyline points="11,10 18,26 25,10" />
+        </svg>
+        <span class="brand-title">LUX STUDIOS</span>
+        <span class="brand-sub">INDIA</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#ntg">NTG • Live Theater</a>
+      <span class="nav-dot">•</span>
+      <a href="#youtube">YouTube &amp; Digital</a>
+      <span class="nav-dot">•</span>
+      <a href="#music">Music Videos</a>
+      <span class="nav-dot">•</span>
+      <a href="#marketing">Digital Marketing</a>
+      <span class="nav-dot">•</span>
+      <a href="#films">Films &amp; Shorts</a>
+      <span class="nav-dot">•</span>
+      <a href="#about">About Us</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-outline" onclick="openModal('reelModal')">Watch Reel</button>
+      <button class="btn btn-gold" onclick="openModal('ntgModal')">Book Tickets</button>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-collage">
+      <!-- Replace these background-image URLs with your own uploaded studio photos -->
+      <div class="hero-panel" style="background-image: url('https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=800&q=80');"></div>
+      <div class="hero-panel" style="background-image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80');"></div>
+      <div class="hero-panel" style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80');"></div>
+      <div class="hero-panel" style="background-image: url('https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="award-pill">🏆 Award-Winning Cinema, Viral Digital Hits &amp; Live Touring Musicals • 1.5B+ Views • 20+ Global Awards</div>
+      <h1>LUX STUDIOS INDIA</h1>
+      <h2>SCREENS, STAGES, AND DIGITAL FRONTIERS.</h2>
+      <p class="hero-locations">India's Premier Multi-Format Media &amp; Entertainment Studio • Mumbai | New York | London</p>
+      <div class="hero-cta">
+        <button class="btn btn-gold" onclick="openModal('reelModal')">▶ Watch 2026 Showreel</button>
+        <a href="#wings" class="btn btn-outline">Explore Productions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Five Core Studio Wings -->
+  <main id="wings" class="wings-section">
+    <div class="section-divider">
+      <span>The Five Core Studio Wings</span>
+    </div>
+
+    <div class="wings-grid">
+      <!-- 1. NTG • Live Theater Wing -->
+      <article id="ntg" class="wing-card">
+        <div class="wing-label">NTG • Live Theater Wing</div>
+        <div class="wing-media">
+          <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=700&q=80" alt="Nataraja Theatre Group Stage Performance" />
+          <div class="wing-badge">NATARAJA THEATRE GROUP (NTG)</div>
+        </div>
+        <h3>NTG: NATARAJA THEATRE GROUP</h3>
+        <p>Live stage plays, grand Indian musicals, NTG Network lobbies, and touring productions.</p>
+        <button class="wing-btn" onclick="openModal('ntgModal')">Explore NTG &amp; Register →</button>
+      </article>
+
+      <!-- 2. YouTube & Digital Originals -->
+      <article id="youtube" class="wing-card">
+        <div class="wing-label">YouTube &amp; Digital Originals</div>
+        <div class="wing-media">
+          <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=700&q=80" alt="LUX Digital Lab Studio" />
+          <div class="wing-badge">YOUTUBE ORIGINALS • 16M+ SUBSCRIBERS</div>
+        </div>
+        <h3>LUX DIGITAL LAB • WEEKLY SHOWS</h3>
+        <p>Viral scripted sketches, web series, reality formats, and cultural digital content.</p>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" class="wing-btn">Visit YouTube Channel →</a>
+      </article>
+
+      <!-- 3. Music Videos -->
+      <article id="music" class="wing-card">
+        <div class="wing-label">Music Videos</div>
+        <div class="wing-media">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=80" alt="Music Video Production" />
+          <div class="wing-badge">CHART-TOPPING MUSIC VIDEOS</div>
+        </div>
+        <h3>NACHLE - OFFICIAL MUSIC VIDEO</h3>
+        <p>Cinematic visual albums, Bollywood playback, indie pop, and global artist collaborations.</p>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" class="wing-btn">Watch Music Videos →</a>
+      </article>
+
+      <!-- 4. Digital Marketing -->
+      <article id="marketing" class="wing-card">
+        <div class="wing-label">Digital Marketing</div>
+        <div class="wing-media">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80" alt="Digital Marketing Creative Team" />
+          <div class="wing-badge">BRAND &amp; AD SOLUTIONS</div>
+        </div>
+        <h3>DIGITAL MARKETING SOLUTIONS</h3>
+        <p>Commercial ad campaigns, brand strategy, social media growth, and corporate digital solutions.</p>
+        <button class="wing-btn" onclick="openModal('marketingModal')">Explore Services →</button>
+      </article>
+
+      <!-- 5. Films & Shorts -->
+      <article id="films" class="wing-card">
+        <div class="wing-label">Films &amp; Shorts</div>
+        <div class="wing-media">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=80" alt="The Lost Monsoon Film Set" />
+          <div class="wing-badge">FEATURE &amp; FESTIVAL SHORTS • National Award &amp; Cannes Selection</div>
+        </div>
+        <h3>THE LOST MONSOON</h3>
+        <p>High-concept theatrical features, festival shorts, and indie cinema reaching global audiences.</p>
+        <button class="wing-btn" onclick="openModal('reelModal')">Watch Trailer →</button>
+      </article>
+    </div>
+  </main>
+
+  <!-- Studio Impact Metrics -->
+  <section id="about" class="impact-bar">
+    <span class="impact-title">STUDIO IMPACT</span>
+    <span class="impact-stat"><strong>16M+</strong> YouTube Subs</span>
+    <span class="impact-stat"><strong>25+</strong> Film Awards &amp; Selections</span>
+    <span class="impact-stat"><strong>450+</strong> Live Stage Runs</span>
+    <span class="impact-stat"><strong>1.8B+</strong> Lifetime Views</span>
+  </section>
+
+  <!-- Bottom Ticker -->
+  <div class="ticker-bar">
+    <span>NOW BOOKING:</span> NTG (Nataraja Theatre Group) Live Tour &nbsp;•&nbsp;
+    <span>LATEST RELEASE:</span> The Lost Monsoon &nbsp;•&nbsp;
+    <span>YOUTUBE:</span> Backstage with Lux Studios
+  </div>
+
+  <footer>
+    © 2026 LUX Studios India (formerly Ojha Corp Entertainment). All Rights Reserved.
+  </footer>
+
+  <!-- NTG & NTG Network Modal -->
+  <div id="ntgModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'ntgModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('ntgModal')">&times;</button>
+      <h3>NTG — Nataraja Theatre Group &amp; Network Lobbies</h3>
+      <p style="font-size: 0.82rem; color: #cbd5e1;">Join the NTG Student Body &amp; Creative Lobbies under LUX Studios India:</p>
+      <ol class="modal-list">
+        <li><strong>Director's Lobby</strong> — Stage direction &amp; theatrical production</li>
+        <li><strong>Writer's Lobby / Dramaturgs</strong> — Scriptwriting, adaptation &amp; dramaturgy</li>
+        <li><strong>Music Lobby</strong> — Live scoring, vocals &amp; sound design</li>
+        <li><strong>Dance / Action Choreography Lobby</strong> — Stage movement &amp; fight choreography</li>
+        <li><strong>Artist's Lobby</strong> — Acting ensemble, set design &amp; visual arts</li>
+      </ol>
+      <!-- Replace the href below with your Google Form or registration link -->
+      <a href="https://ojhacorp.weebly.com/register.html" target="_blank" rel="noopener" class="btn btn-gold">Proceed to NTG Registration →</a>
+    </div>
+  </div>
+
+  <!-- Digital Marketing & Profile PDF Modal -->
+  <div id="marketingModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'marketingModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('marketingModal')">&times;</button>
+      <h3>Digital Marketing &amp; Commercial Production</h3>
+      <ul class="modal-list">
+        <li><strong>Commercial Ad Shoots &amp; Showreels:</strong> End-to-end production &amp; ad shoot coordination across India and abroad.</li>
+        <li><strong>Print, Portfolio &amp; On-Location Photography:</strong> Fashion, product, and corporate brand shoots.</li>
+        <li><strong>Corporate Digital Marketing Solutions:</strong> Campaign execution, brand strategy, and digital distribution.</li>
+      </ul>
+      <!-- Upload your updated PDF to GitHub and name it tech-rider.pdf -->
+      <a href="tech-rider.pdf" target="_blank" class="btn btn-gold">Download Profile / Tech-Rider (PDF)</a>
+    </div>
+  </div>
+
+  <!-- Showreel Modal -->
+  <div id="reelModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'reelModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('reelModal')">&times;</button>
+      <h3>LUX Studios India — 2026 Showreel</h3>
+      <p style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 1rem;">Replace the YouTube link below with your official LUX Studios India showreel video ID.</p>
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; border: 1px solid rgba(217,177,69,0.35);">
+        <iframe style="position: absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Showreel" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+    function closeOnBackdrop(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+  </script>
+</body>
+</html>
