@@ -1,0 +1,10 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: website
+    label: Website HTML (index.html)
+    type: file
+    path: index.html
+    format: raw
