@@ -145,9 +145,6 @@
           <button type="button" data-nav="raja-ojha" onclick="navigateTo('raja-ojha')" class="nav-link hover:text-gold transition inline-flex items-center gap-1.5 text-gold-light">
             <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i> Raja Ojha
           </button>
-          <button type="button" data-nav="memory" onclick="navigateTo('memory')" class="nav-link hover:text-gold transition inline-flex items-center gap-1.5 text-offwhite/70">
-            <i data-lucide="database" class="w-3.5 h-3.5"></i> GitHub Memory
-          </button>
         </nav>
 
         <!-- Right CTA & Mobile Menu Button -->
@@ -182,7 +179,6 @@
         <button type="button" data-nav="newsletter" onclick="navigateTo('newsletter')" class="block w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/5 text-offwhite/85">Newsletter</button>
         <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="block w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/5 text-offwhite/85">Contact Us</button>
         <button type="button" data-nav="raja-ojha" onclick="navigateTo('raja-ojha')" class="block w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/5 text-gold-light">★ Raja Ojha</button>
-        <button type="button" data-nav="memory" onclick="navigateTo('memory')" class="block w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/5 text-offwhite/80">GitHub Memory</button>
         <button
           type="button"
           onclick="openBookingModal('Shava aur Shiva'); toggleMobileMenu();"
@@ -979,88 +975,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ===================================================== -->
-    <!-- VIEW 8: GITHUB MEMORY (BUILT-IN PROJECT DOCS)         -->
-    <!-- ===================================================== -->
-    <section id="view-memory" class="view-section">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-gold">
-              <i data-lucide="database" class="w-3.5 h-3.5"></i> Repository Documentation
-            </span>
-            <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-offwhite mt-1">GITHUB MEMORY</h1>
-            <p class="text-offwhite/70 mt-2 text-sm sm:text-base max-w-2xl">
-              Single source of truth for the <strong class="text-gold-light">luxstudiosindia/website</strong> repository structure, design tokens, verified YouTube links, and deployment checklist.
-            </p>
-          </div>
-          <button type="button" onclick="copyMemoryMarkdown()" class="btn-gold px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shrink-0">
-            <i data-lucide="copy" class="w-4 h-4"></i> Copy MEMORY.md
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Repo Info -->
-          <div class="bg-charcoal border border-gold/30 rounded-3xl p-6 space-y-4">
-            <h2 class="font-display text-lg font-bold text-gold flex items-center gap-2">
-              <i data-lucide="git-branch" class="w-4 h-4"></i> Repository &amp; Deployment
-            </h2>
-            <ul class="space-y-2.5 text-xs sm:text-sm text-offwhite/85">
-              <li><span class="text-offwhite/55">Repo:</span> <code class="text-gold-light bg-obsidian px-2 py-0.5 rounded">luxstudiosindia/website</code></li>
-              <li><span class="text-offwhite/55">Branch:</span> <code class="text-gold-light bg-obsidian px-2 py-0.5 rounded">main</code> (GitHub Pages root)</li>
-              <li><span class="text-offwhite/55">Live URL:</span> <a href="https://luxstudiosindia.github.io/website/" target="_blank" rel="noopener noreferrer" class="text-gold underline break-all">luxstudiosindia.github.io/website/</a></li>
-              <li><span class="text-offwhite/55">Assets Path:</span> <code class="text-gold-light bg-obsidian px-2 py-0.5 rounded break-all">images/lux-studios-india-complete-assets/</code></li>
-            </ul>
-          </div>
-
-          <!-- Brand Tokens -->
-          <div class="bg-charcoal border border-white/10 rounded-3xl p-6 space-y-4">
-            <h2 class="font-display text-lg font-bold text-gold flex items-center gap-2">
-              <i data-lucide="palette" class="w-4 h-4"></i> Brand Tokens &amp; Rules
-            </h2>
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-obsidian border border-white/20 shrink-0"></div>
-              <div class="text-xs">
-                <p class="font-bold text-offwhite">Obsidian</p>
-                <p class="font-mono text-offwhite/60">#0D0D0D</p>
-              </div>
-              <div class="w-10 h-10 rounded-xl bg-gold border border-gold-light shrink-0 ml-4"></div>
-              <div class="text-xs">
-                <p class="font-bold text-offwhite">Cinematic Gold</p>
-                <p class="font-mono text-offwhite/60">#D4AF37</p>
-              </div>
-            </div>
-            <ul class="space-y-1.5 text-xs text-offwhite/75 list-disc list-inside">
-              <li>Credit strictly <strong>Raja Ojha</strong> as actor</li>
-              <li>Business ops: <strong>LUX Studios India</strong> (<code class="text-gold-light">luxstudiosindia@gmail.com</code>)</li>
-              <li>No legacy Weebly contact screenshots or mockups</li>
-            </ul>
-          </div>
-
-          <!-- Channel Lineup -->
-          <div class="bg-charcoal border border-white/10 rounded-3xl p-6 space-y-4">
-            <h2 class="font-display text-lg font-bold text-gold flex items-center gap-2">
-              <i data-lucide="youtube" class="w-4 h-4"></i> 3 Official Channels
-            </h2>
-            <ul class="space-y-2.5 text-xs sm:text-sm text-offwhite/85">
-              <li><a href="https://www.youtube.com/@BacchaBeatsTV" target="_blank" rel="noopener noreferrer" class="hover:text-gold font-semibold">1. Baccha Beats TV</a></li>
-              <li><a href="https://www.youtube.com/@RajaToonsStudio" target="_blank" rel="noopener noreferrer" class="hover:text-gold font-semibold">2. Raja Toons Studio — Animated Tales</a></li>
-              <li><a href="https://www.youtube.com/@RajaSuperstar777" target="_blank" rel="noopener noreferrer" class="hover:text-gold font-semibold">3. Raja Superstar</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Live Markdown Preview -->
-        <div class="bg-charcoal border border-white/10 rounded-3xl p-6 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold text-gold">MEMORY.md</span>
-            <span class="text-[11px] text-offwhite/50">Click "Copy MEMORY.md" to paste into GitHub Desktop</span>
-          </div>
-          <pre id="memory-markdown-content" class="bg-obsidian border border-white/10 rounded-2xl p-4 sm:p-5 text-xs font-mono text-offwhite/85 overflow-x-auto leading-relaxed whitespace-pre-wrap"></pre>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ========================================================= -->
@@ -1371,64 +1285,6 @@
       lucide.createIcons();
     }
 
-    const MEMORY_MARKDOWN = `# LUX Studios India — GitHub Memory (MEMORY.md)
-
-## Repository & Deployment
-- **Repository:** \`luxstudiosindia/website\`
-- **Branch:** \`main\` (GitHub Pages root)
-- **Live URL:** https://luxstudiosindia.github.io/website/
-- **Assets Path:** \`images/lux-studios-india-complete-assets/\`
-
-## Brand Tokens & Strict Rules
-- **Obsidian:** \`#0D0D0D\`
-- **Cinematic Gold:** \`#D4AF37\`
-- **Lead Actor Credit:** Strictly **Raja Ojha**
-- **Business Operations:** LUX Studios India (\`luxstudiosindia@gmail.com\`, Mumbai, India)
-- **Legacy Cleanup:** No Weebly contact screenshots or mockup pages.
-
-## Official YouTube Channels (3 Cards ONLY)
-1. **Baccha Beats TV** — https://www.youtube.com/@BacchaBeatsTV
-2. **Raja Toons Studio — Animated Tales** — https://www.youtube.com/@RajaToonsStudio
-3. **Raja Superstar** — https://www.youtube.com/@RajaSuperstar777
-
-## Verified Films & Short Films
-- MAYA (Short Film): https://www.youtube.com/watch?v=0Qb_PkS-Q4I
-- THE WAY I SEE: https://www.youtube.com/watch?v=112DQWGE9PI
-- Spaceman: https://www.youtube.com/watch?v=GNZLpKklYWQ
-- Welcome Home 1080p English: https://www.youtube.com/watch?v=VOwEDyX-3Ok
-- The Park Bench: https://youtu.be/ZX-SN6GgjWA?si=6kY8N9KEMPHT2EMS
-- What's In the Name: https://www.youtube.com/watch?v=PypNYeoEKRM
-
-## Verified Music Videos
-- Dekhi Ke Jija Bari Lagat Hamke Dar Ba: https://youtu.be/eD17qY8mw1Q?si=9mm6WEEXB67AW5zu
-- Kya Majboori Thi | Sad Hindi Song Mashup: https://www.youtube.com/watch?v=Hh8r_X69g_E
-- TRAHIMAAM: https://www.youtube.com/watch?v=AdGnby3BYcI
-
-## Music Video Posters (GitHub Assets — Pending YouTube Links)
-- MERI JAAN: \`images/lux-studios-india-complete-assets/posters/meri-jaan.png\`
-- RAASLEELA: \`images/lux-studios-india-complete-assets/posters/raasleela.png\`
-- KAJRA KE DHAAAR: \`images/lux-studios-india-complete-assets/posters/kajra-ke-dhaaar.png\`
-- MAAL BA MAAL BA: \`images/lux-studios-india-complete-assets/posters/maal-ba-maal-ba.png\`
-
-## NTG Theatre Productions
-- Shava aur Shiva: https://youtu.be/Pl48RIbQpF4?si=eRmognhh1m-KoU7P
-- KALIYUGA: https://www.youtube.com/watch?v=6I_Bnh1KrXY
-- RAAI KA RAVAN (Gallery): https://realraaja.weebly.com/gallery.html
-
-## Thumbnail & Aspect Ratio Policy
-- Load real YouTube thumbnails (\`maxresdefault.jpg\` with fallback to \`hqdefault.jpg\`).
-- Automatically size containers to \`aspect-video\` (16:9) or \`aspect-[9/16]\` (vertical) based on natural dimensions or manual toggle.`;
-
-    function copyMemoryMarkdown() {
-      const el = document.createElement('textarea');
-      el.value = MEMORY_MARKDOWN;
-      document.body.appendChild(el);
-      el.select();
-      try { document.execCommand('copy'); } catch {}
-      document.body.removeChild(el);
-      showToast('MEMORY.md copied to clipboard!');
-    }
-
     // Embedded YouTube Player Modal
     function openVideoModal(videoId, title, youtubeUrl, meta) {
       document.getElementById('vmodal-title').textContent = title;
@@ -1677,8 +1533,6 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       renderVideoCatalog();
-      const memEl = document.getElementById('memory-markdown-content');
-      if (memEl) memEl.textContent = MEMORY_MARKDOWN;
       renderComments();
       updateBookingTotal();
       lucide.createIcons();
