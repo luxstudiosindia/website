@@ -1205,10 +1205,10 @@
         { id: 'Hh8r_X69g_E', title: 'Kya Majboori Thi | Sad Hindi Song Mashup', url: 'https://www.youtube.com/watch?v=Hh8r_X69g_E', meta: 'Broken Heart Mashup • Music Video', category: 'Music Video' },
         { id: 'AdGnby3BYcI', title: 'TRAHIMAAM', url: 'https://www.youtube.com/watch?v=AdGnby3BYcI', meta: 'Shiv Bhajan Devotional • Raja Ojha', category: 'Music Video' },
         // Music Videos Without YouTube Links (GitHub Asset Posters)
-        { assetFile: 'meri-jaan.png', title: 'MERI JAAN', meta: 'Romantic Single • Starring Raja Ojha', category: 'Music Poster' },
-        { assetFile: 'raasleela.png', title: 'RAASLEELA', meta: 'Visual Single • Starring Raja Ojha', category: 'Music Poster' },
-        { assetFile: 'kajra-ke-dhaaar.png', title: 'KAJRA KE DHAAAR', meta: 'Dance Track • Starring Raja Ojha', category: 'Music Poster' },
-        { assetFile: 'maal-ba-maal-ba.png', title: 'MAAL BA MAAL BA', meta: 'Featured Single • Starring Raja Ojha', category: 'Music Poster' }
+        { assetFile: 'meri-jaan-vertical.png', fallbackFile: 'meri-jaan.png', title: 'MERI JAAN', meta: 'Romantic Single • Starring Raja Ojha', category: 'Music Poster' },
+        { assetFile: 'raasleela-landscape.png', fallbackFile: 'raasleela.png', title: 'RAASLEELA', meta: 'Visual Single • Starring Raja Ojha', category: 'Music Poster' },
+        { assetFile: 'kajra-ke-dhaaar-landscape.png', fallbackFile: 'kajra-ke-dhaaar.png', title: 'KAJRA KE DHAAAR', meta: 'Dance Track • Starring Raja Ojha', category: 'Music Poster' },
+        { assetFile: 'maal-ba-maal-ba-landscape.png', fallbackFile: 'maal-ba-maal-ba.png', title: 'MAAL BA MAAL BA', meta: 'Featured Single • Starring Raja Ojha', category: 'Music Poster' }
       ]
     };
 
@@ -1221,15 +1221,21 @@
         img.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
       } else {
         img.onerror = null;
-        img.src = 'https://placehold.co/640x360/141414/D4AF37?text=LUX+Studios+India';
+        img.src = `https://placehold.co/640x360/141414/D4AF37?text=Video+Thumbnail`;
       }
     }
 
-    // Fallback from relative GitHub Pages path -> raw.githubusercontent.com URL -> placeholder
-    function handlePosterAssetError(img, fileName, title) {
+    // Fallback chain: local path -> alternate filename -> raw GitHub URL -> placeholder
+    function handlePosterAssetError(img, fileName, title, fallbackFile) {
       if (!img.dataset.rawTried) {
         img.dataset.rawTried = '1';
         img.src = GITHUB_RAW_POSTER_BASE + fileName;
+      } else if (fallbackFile && !img.dataset.altTried) {
+        img.dataset.altTried = '1';
+        img.src = GITHUB_POSTER_BASE + fallbackFile;
+      } else if (fallbackFile && !img.dataset.altRawTried) {
+        img.dataset.altRawTried = '1';
+        img.src = GITHUB_RAW_POSTER_BASE + fallbackFile;
       } else {
         img.onerror = null;
         img.src = `https://placehold.co/640x360/141414/D4AF37?text=${encodeURIComponent(title || 'LUX+Studios+India')}`;
@@ -1292,16 +1298,17 @@
       // Asset-only music video card (uses GitHub repository poster + lightbox modal)
       if (item.assetFile) {
         const localSrc = GITHUB_POSTER_BASE + item.assetFile;
+        const altFile = item.fallbackFile || '';
         return `
           <div class="poster-card ${widthClass} bg-charcoal border border-gold/25 rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between"
-               onclick="openPosterModal('${item.assetFile}', '${safeTitle}', '${safeMeta}')">
+               onclick="openPosterModal('${item.assetFile}', '${safeTitle}', '${safeMeta}', '${altFile}')">
             <div class="thumb-box relative aspect-video overflow-hidden bg-black">
               <img
                 src="${localSrc}"
                 alt="${item.title}"
                 loading="lazy"
                 onload="detectThumbnailAspect(this)"
-                onerror="handlePosterAssetError(this, '${item.assetFile}', '${safeTitle}')"
+                onerror="handlePosterAssetError(this, '${item.assetFile}', '${safeTitle}', '${altFile}')"
                 class="w-full h-full object-cover"
               />
               <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/85 border border-gold/40 text-gold text-[10px] font-bold uppercase">${item.category}</span>
@@ -1447,7 +1454,7 @@
     }
 
     // Poster Lightbox Modal (for asset-only music videos)
-    function openPosterModal(fileName, title, meta) {
+    function openPosterModal(fileName, title, meta, fallbackFile = '') {
       const imgEl = document.getElementById('pmodal-img');
       const linkEl = document.getElementById('pmodal-link');
       const localUrl = GITHUB_POSTER_BASE + fileName;
@@ -1457,7 +1464,9 @@
       document.getElementById('pmodal-meta').textContent = meta || '';
       if (imgEl) {
         delete imgEl.dataset.rawTried;
-        imgEl.onerror = () => handlePosterAssetError(imgEl, fileName, title);
+        delete imgEl.dataset.altTried;
+        delete imgEl.dataset.altRawTried;
+        imgEl.onerror = () => handlePosterAssetError(imgEl, fileName, title, fallbackFile);
         imgEl.src = localUrl;
         imgEl.alt = title;
       }
