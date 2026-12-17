@@ -587,6 +587,26 @@
           </p>
         </div>
 
+        <!-- Tandava Video (Auto-playing Stage Highlight) -->
+        <div class="relative w-full aspect-video rounded-3xl overflow-hidden bg-black border border-gold/40 shadow-2xl">
+          <video
+            controls
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="images/lux-studios-india-complete-assets/NTG/shava-aur-shiva-landscape.png"
+            class="w-full h-full object-cover"
+          >
+            <source src="images/lux-studios-india-complete-assets/NTG/shava-aur-shiva-tandav.mp4" type="video/mp4" />
+            <source src="https://raw.githubusercontent.com/luxstudiosindia/website/main/images/lux-studios-india-complete-assets/NTG/shava-aur-shiva-tandav.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 border border-gold/50 text-gold text-[10px] font-bold uppercase tracking-widest pointer-events-none">
+            Live Tandava Video
+          </span>
+        </div>
+
         <!-- Showreel Banner -->
         <button type="button" onclick="openVideoModal('Pl48RIbQpF4', 'Shava aur Shiva — Live Showreel', 'https://youtu.be/Pl48RIbQpF4?si=eRmognhh1m-KoU7P', 'Nataraja Theatre Group • Starring Raja Ojha')" class="relative block w-full aspect-[21/9] rounded-3xl overflow-hidden bg-black border border-gold/40 group">
           <img src="https://img.youtube.com/vi/Pl48RIbQpF4/maxresdefault.jpg" alt="NTG Stage Showreel" onerror="handleYtThumbError(this, 'Pl48RIbQpF4')" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" />
@@ -923,56 +943,26 @@
                 <i data-lucide="download" class="w-4 h-4"></i> Download Resume
               </button>
             </div>
-          </div>
-          <div class="lg:col-span-5 relative h-full min-h-[280px] sm:min-h-[360px] bg-black overflow-hidden">
-            <img src="images/lux-studios-india-complete-assets/portfolio/raaja-actor-banner.png" alt="Raja Ojha" onerror="this.onerror=null;this.src='https://placehold.co/640x640/141414/D4AF37?text=RAJA+OJHA';" class="w-full h-full object-cover object-top" />
-            <div class="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-obsidian to-transparent"></div>
-          </div>
-        </div>
-
-        <!-- Key Performances & Screen Credits -->
-        <div class="space-y-4">
-          <h2 class="font-display text-xl font-bold text-gold uppercase tracking-wider">Key Performances &amp; Screen Credits</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" data-video-url="https://www.youtube.com/results?search_query=Shava+aur+Shiva+Raja+Ojha+Nataraja+Theatre+Group" onclick="openVideoModal('Shava aur Shiva', this.dataset.videoUrl, 'Role: Lord Shiva • NTG Live Stage', 'images/lux-studios-india-complete-assets/posters/shava-aur-shiva-landscape.png')">
-              <div class="aspect-video bg-black overflow-hidden">
-                <img src="images/lux-studios-india-complete-assets/posters/shava-aur-shiva-landscape.png" alt="Shava aur Shiva" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Shava+aur+Shiva';" class="w-full h-full object-cover" />
-              </div>
-              <div class="p-4 space-y-1">
-                <h3 class="font-bold text-sm text-offwhite">SHAVA AUR SHIVA</h3>
-                <p class="text-xs text-offwhite/60">Role: Lord Shiva / Tandava Lead • Live Stage</p>
-                <span class="text-[11px] font-bold text-gold inline-flex items-center gap-1"><i data-lucide="play" class="w-3 h-3 fill-current"></i> Watch Performance</span>
-              </div>
-            </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" data-video-url="https://www.youtube.com/results?search_query=Meri+Jaan+Raja+Ojha+official+music+video" onclick="openVideoModal('Meri Jaan', this.dataset.videoUrl, 'Lead Actor • Romantic Music Video', 'images/lux-studios-india-complete-assets/posters/meri-jaan-vertical.png')">
-              <div class="aspect-video bg-black overflow-hidden">
-                <img src="images/lux-studios-india-complete-assets/posters/meri-jaan-vertical.png" alt="Meri Jaan" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Meri+Jaan';" class="w-full h-full object-cover object-top" />
-              </div>
-              <div class="p-4 space-y-1">
-                <h3 class="font-bold text-sm text-offwhite">MERI JAAN</h3>
-                <p class="text-xs text-offwhite/60">Role: Lead Actor • Romantic Music Video</p>
-                <span class="text-[11px] font-bold text-gold inline-flex items-center gap-1"><i data-lucide="play" class="w-3 h-3 fill-current"></i> Watch Video</span>
-              </div>
-            </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" data-video-url="https://www.youtube.com/results?search_query=MAYA+Short+Film+Raja+Ojha" onclick="openVideoModal('MAYA', this.dataset.videoUrl, 'Role: Raghav • Award-Winning Short Film', 'images/lux-studios-india-complete-assets/portfolio/filmography-maya.png')">
-              <div class="aspect-video bg-black overflow-hidden">
-                <img src="images/lux-studios-india-complete-assets/portfolio/filmography-maya.png" alt="MAYA" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=MAYA';" class="w-full h-full object-cover" />
-              </div>
-              <div class="p-4 space-y-1">
-                <h3 class="font-bold text-sm text-offwhite">MAYA</h3>
-                <p class="text-xs text-offwhite/60">Role: Raghav • Award-Winning Short Film 2021</p>
-                <span class="text-[11px] font-bold text-gold inline-flex items-center gap-1"><i data-lucide="play" class="w-3 h-3 fill-current"></i> Watch Film</span>
-              </div>
-            </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" data-video-url="https://www.youtube.com/results?search_query=Raasleela+Raja+Ojha+music+video" onclick="openVideoModal('Raasleela', this.dataset.videoUrl, 'Lead Actor • Visual Music Video', 'images/lux-studios-india-complete-assets/posters/raasleela-landscape.png')">
-              <div class="aspect-video bg-black overflow-hidden">
-                <img src="images/lux-studios-india-complete-assets/posters/raasleela-landscape.png" alt="Raasleela" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Raasleela';" class="w-full h-full object-cover" />
-              </div>
-              <div class="p-4 space-y-1">
-                <h3 class="font-bold text-sm text-offwhite">RAASLEELA</h3>
-                <p class="text-xs text-offwhite/60">Role: Lead Actor • Visual Music Video</p>
-                <span class="text-[11px] font-bold text-gold inline-flex items-center gap-1"><i data-lucide="play" class="w-3 h-3 fill-current"></i> Watch Video</span>
-              </div>
+            <!-- Official Socials & IMDb Buttons -->
+            <div class="flex flex-wrap gap-2 pt-2">
+              <a href="https://www.facebook.com/rajasuperstar555" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-obsidian border border-gold/30 hover:border-gold hover:bg-gold hover:text-obsidian text-[11px] font-semibold text-offwhite transition">
+                <i data-lucide="facebook" class="w-3.5 h-3.5"></i> Facebook
+              </a>
+              <a href="https://www.instagram.com/rajasuperstar555" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-obsidian border border-gold/30 hover:border-gold hover:bg-gold hover:text-obsidian text-[11px] font-semibold text-offwhite transition">
+                <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Instagram
+              </a>
+              <a href="https://www.youtube.com/@rajasuperstar555" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-obsidian border border-gold/30 hover:border-gold hover:bg-gold hover:text-obsidian text-[11px] font-semibold text-offwhite transition">
+                <i data-lucide="youtube" class="w-3.5 h-3.5"></i> YouTube
+              </a>
+              <a href="https://x.com/ActorRaaja" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-obsidian border border-gold/30 hover:border-gold hover:bg-gold hover:text-obsidian text-[11px] font-semibold text-offwhite transition">
+                <i data-lucide="twitter" class="w-3.5 h-3.5"></i> Twitter / X
+              </a>
+              <a href="https://www.threads.com/@rajasuperstar555" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-obsidian border border-gold/30 hover:border-gold hover:bg-gold hover:text-obsidian text-[11px] font-semibold text-offwhite transition">
+                <i data-lucide="at-sign" class="w-3.5 h-3.5"></i> Threads
+              </a>
+              <a href="https://www.imdb.com/name/nm7694176/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gold/20 border border-gold/60 hover:bg-gold hover:text-obsidian text-[11px] font-bold text-gold transition">
+                <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i> IMDb
+              </a>
             </div>
           </div>
         </div>
