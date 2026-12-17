@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUX Studios India | Film Production, NTG Theatre &amp; Talent</title>
-  <meta name="description" content="Official website of LUX Studios India — Media Production, Nataraja Theatre Group (NTG), Baccha Beats TV, Digital Marketing Services, and Actor RAJA OJHA." />
+  <meta name="description" content="Official website of LUX Studios India — Media Production, Nataraja Theatre Group (NTG), Baccha Beats TV, Digital Marketing Services, and Actor Raja Ojha." />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter & Cinzel -->
+  <!-- Google Fonts: Cinzel & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -42,6 +42,7 @@
   </script>
 
   <style>
+    /* Base obsidian & gold aesthetic */
     body {
       background-color: #0D0D0D;
       color: #F5F5F0;
@@ -49,7 +50,13 @@
       overflow-x: hidden;
     }
 
-    /* Hide scrollbars cleanly for horizontal carousels */
+    /* Custom gold scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0D0D0D; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(240, 208, 96, 0.8); }
+
+    /* Hide scrollbar on horizontal carousels */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -59,20 +66,8 @@
     }
     .poster-card:hover {
       transform: translateY(-6px) scale(1.02);
-      border-color: rgba(212, 175, 55, 0.7);
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.85), 0 0 18px rgba(212, 175, 55, 0.18);
-    }
-
-    /* Mockup showcase frame */
-    .mockup-showcase {
-      background: linear-gradient(145deg, #161616, #0b0b0b);
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .mockup-showcase:hover {
-      border-color: rgba(240, 208, 96, 0.8);
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.9), 0 0 26px rgba(212, 175, 55, 0.16);
+      border-color: rgba(212, 175, 55, 0.72);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.88), 0 0 20px rgba(212, 175, 55, 0.18);
     }
 
     /* Gold CTA button glow */
@@ -83,7 +78,7 @@
     }
     .btn-gold:hover {
       filter: brightness(1.08);
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.42);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.44);
       transform: translateY(-1px);
     }
 
@@ -105,7 +100,7 @@
     /* Smooth view transitions */
     .view-section {
       display: none;
-      animation: fadeInUp 0.38s ease forwards;
+      animation: fadeInUp 0.36s ease forwards;
     }
     .view-section.active {
       display: block;
@@ -124,7 +119,7 @@
 <body class="bg-obsidian text-offwhite min-h-screen flex flex-col selection:bg-gold selection:text-obsidian">
 
   <!-- ========================================================= -->
-  <!-- STICKY NAVIGATION BAR                                     -->
+  <!-- FIXED STICKY TOP NAVIGATION BAR                           -->
   <!-- ========================================================= -->
   <header class="sticky top-0 z-40 w-full bg-obsidian/92 backdrop-blur-md border-b border-gold/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -164,7 +159,7 @@
         <div class="flex items-center gap-2.5">
           <button
             type="button"
-            onclick="openBookingModal('Shava aur Shiva — Live Theatre')"
+            onclick="openBookingModal('Shava aur Shiva')"
             class="btn-gold hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg"
           >
             <i data-lucide="ticket" class="w-3.5 h-3.5"></i> Book Tickets
@@ -194,7 +189,7 @@
         <button type="button" data-nav="raja-ojha" onclick="navigateTo('raja-ojha')" class="block w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/5 text-gold-light">★ Raja Ojha</button>
         <button
           type="button"
-          onclick="openBookingModal('Shava aur Shiva — Live Theatre'); toggleMobileMenu();"
+          onclick="openBookingModal('Shava aur Shiva'); toggleMobileMenu();"
           class="btn-gold w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider"
         >
           <i data-lucide="ticket" class="w-4 h-4"></i> Book Tickets
@@ -204,7 +199,7 @@
   </header>
 
   <!-- ========================================================= -->
-  <!-- MAIN CONTENT VIEWS                                        -->
+  <!-- MAIN CONTENT VIEWS (7 NATIVE PAGES)                       -->
   <!-- ========================================================= -->
   <main class="flex-1 w-full">
 
@@ -212,13 +207,13 @@
     <!-- VIEW 1: HOME                                          -->
     <!-- ===================================================== -->
     <section id="view-home" class="view-section active">
-      <!-- Full-Bleed Hero Banner -->
-      <div class="relative w-full min-h-[72vh] sm:min-h-[78vh] flex items-end overflow-hidden bg-obsidian">
+      <!-- Full-Bleed Cinematic Hero Banner -->
+      <div class="relative w-full min-h-[72vh] sm:min-h-[80vh] flex items-end overflow-hidden bg-obsidian">
         <img
           src="images/lux-studios-india-complete-assets/posters/shava-aur-shiva-landscape.png"
           alt="Shava aur Shiva — Nataraja Theatre Group"
-          onerror="this.onerror=null;this.src='https://placehold.co/1600x900/141414/D4AF37?text=Shava+aur+Shiva';"
-          class="absolute inset-0 w-full h-full object-cover object-center opacity-70"
+          onerror="this.onerror=null;this.src='https://placehold.co/1600x900/141414/D4AF37?text=SHAVA+AUR+SHIVA';"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-75"
         />
         <!-- Cinematic Dark Gradients -->
         <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-obsidian/30"></div>
@@ -239,17 +234,17 @@
               <span class="text-gold">•</span>
               <span>1h 15m</span>
               <span class="text-gold">•</span>
-              <span class="text-gold-light font-semibold">Starring RAJA OJHA</span>
+              <span class="text-gold-light font-semibold">Starring Raja Ojha</span>
               <span class="px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[10px] font-bold">4K UHD</span>
               <span class="px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[10px] font-bold">U/A 13+</span>
             </div>
             <p class="text-offwhite/80 text-sm sm:text-base leading-relaxed max-w-xl">
-              An electrifying theatrical blend of live Tandava, powerful dramatic monologue, and cinematic stagecraft. Experience the ancient cosmos live on stage starring <strong class="text-gold-light">RAJA OJHA</strong>.
+              An electrifying theatrical blend of live Tandava, dramatic dialogue, and cinematic visuals. Experience the ancient cosmos on stage starring <strong class="text-gold-light">RAJA OJHA</strong>.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
-                onclick="openVideoModal('Shava aur Shiva — Official Showreel', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Nataraja Theatre Group • Starring RAJA OJHA')"
+                onclick="openVideoModal('Shava aur Shiva — Live Showreel', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Nataraja Theatre Group • Starring Raja Ojha')"
                 class="btn-gold inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider shadow-xl"
               >
                 <i data-lucide="play" class="w-4 h-4 fill-current"></i> Watch Now
@@ -259,101 +254,111 @@
                 onclick="navigateTo('ntg')"
                 class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-offwhite font-semibold text-sm uppercase tracking-wider backdrop-blur-sm transition"
               >
-                <i data-lucide="info" class="w-4 h-4"></i> More Info
+                <i data-lucide="plus" class="w-4 h-4"></i> More Info
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Carousels & Page 1 Mockup -->
+      <!-- 3 Netflix-Style Horizontal Carousels -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 space-y-14 pb-20">
         <!-- Row 1: Featured Originals & Releases -->
         <div class="space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-4">
             <h2 class="font-display text-lg sm:text-xl font-bold text-offwhite tracking-wide">
               Featured Originals <span class="text-gold">&amp; Releases</span>
             </h2>
-            <button type="button" onclick="navigateTo('production')" class="text-xs text-gold hover:text-gold-light font-semibold inline-flex items-center gap-1 transition">
-              View All <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="scrollCarousel('carousel-originals', -340)" aria-label="Scroll Left" class="p-2 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian border border-white/15 transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="scrollCarousel('carousel-originals', 340)" aria-label="Scroll Right" class="p-2 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian border border-white/15 transition">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
-          <div class="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x">
+          <div id="carousel-originals" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x scroll-smooth">
             <!-- Card 1 -->
-            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Shava aur Shiva', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'NTG Theatre • Starring RAJA OJHA')">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-gold/40 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Shava aur Shiva', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'NTG Theatre • Starring Raja Ojha')">
               <div class="relative aspect-video overflow-hidden bg-black">
                 <img src="images/lux-studios-india-complete-assets/posters/shava-aur-shiva-landscape.png" alt="Shava aur Shiva" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Shava+aur+Shiva';" class="w-full h-full object-cover" />
-                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/80 border border-gold/40 text-gold text-[10px] font-bold uppercase">NTG Theatre</span>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/85 border border-gold/50 text-gold text-[10px] font-bold uppercase">NTG Theatre</span>
               </div>
               <div class="p-4 space-y-2">
                 <h3 class="font-bold text-sm text-offwhite">SHAVA AUR SHIVA</h3>
-                <p class="text-xs text-offwhite/60">Live Tandava Drama • Starring RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Live Tandava Drama • Starring Raja Ojha</p>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> WATCH NOW</span>
               </div>
             </div>
             <!-- Card 2 -->
-            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Meri Jaan — Official Music Video', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Starring RAJA OJHA')">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Meri Jaan — Official Music Video', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Starring Raja Ojha')">
               <div class="relative aspect-video overflow-hidden bg-black">
                 <img src="images/lux-studios-india-complete-assets/posters/meri-jaan-vertical.png" alt="Meri Jaan" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Meri+Jaan';" class="w-full h-full object-cover object-top" />
-                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/80 border border-gold/40 text-gold text-[10px] font-bold uppercase">Music Video</span>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/85 border border-gold/40 text-gold text-[10px] font-bold uppercase">Music Video</span>
               </div>
               <div class="p-4 space-y-2">
                 <h3 class="font-bold text-sm text-offwhite">MERI JAAN</h3>
-                <p class="text-xs text-offwhite/60">Romantic Single • Starring RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Romantic Single • Starring Raja Ojha</p>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> WATCH NOW</span>
               </div>
             </div>
             <!-- Card 3 -->
-            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Raasleela — Official Music Video', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Starring RAJA OJHA')">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Raasleela — Official Music Video', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Starring Raja Ojha')">
               <div class="relative aspect-video overflow-hidden bg-black">
                 <img src="images/lux-studios-india-complete-assets/posters/raasleela-landscape.png" alt="Raasleela" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Raasleela';" class="w-full h-full object-cover" />
-                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/80 border border-gold/40 text-gold text-[10px] font-bold uppercase">Music Video</span>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/85 border border-gold/40 text-gold text-[10px] font-bold uppercase">Music Video</span>
               </div>
               <div class="p-4 space-y-2">
                 <h3 class="font-bold text-sm text-offwhite">RAASLEELA</h3>
-                <p class="text-xs text-offwhite/60">Visual Single • Starring RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Visual Single • Starring Raja Ojha</p>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> WATCH NOW</span>
               </div>
             </div>
             <!-- Card 4 -->
-            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Kajra Ke Dhaaar — Official Music Video', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Starring RAJA OJHA')">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Kajra Ke Dhaaar — Official Music Video', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Starring Raja Ojha')">
               <div class="relative aspect-video overflow-hidden bg-black">
                 <img src="images/lux-studios-india-complete-assets/posters/kajra-ke-dhaaar-landscape.png" alt="Kajra Ke Dhaaar" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Kajra+Ke+Dhaaar';" class="w-full h-full object-cover" />
-                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/80 border border-gold/40 text-gold text-[10px] font-bold uppercase">Music Video</span>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/85 border border-gold/40 text-gold text-[10px] font-bold uppercase">Music Video</span>
               </div>
               <div class="p-4 space-y-2">
                 <h3 class="font-bold text-sm text-offwhite">KAJRA KE DHAAAR</h3>
-                <p class="text-xs text-offwhite/60">Dance Track • Starring RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Dance Track • Starring Raja Ojha</p>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> WATCH NOW</span>
               </div>
             </div>
             <!-- Card 5 -->
-            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Maal Ba Maal Ba — Official Music Video', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Directed by RAJA OJHA')">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Maal Ba Maal Ba — Official Music Video', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Directed by Raja Ojha')">
               <div class="relative aspect-video overflow-hidden bg-black">
                 <img src="images/lux-studios-india-complete-assets/posters/maal-ba-maal-ba-landscape.png" alt="Maal Ba Maal Ba" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Maal+Ba+Maal+Ba';" class="w-full h-full object-cover" />
-                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/80 border border-gold/40 text-gold text-[10px] font-bold uppercase">Music Video</span>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/85 border border-gold/40 text-gold text-[10px] font-bold uppercase">Music Video</span>
               </div>
               <div class="p-4 space-y-2">
                 <h3 class="font-bold text-sm text-offwhite">MAAL BA MAAL BA</h3>
-                <p class="text-xs text-offwhite/60">Directed by &amp; Starring RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Directed by &amp; Starring Raja Ojha</p>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> WATCH NOW</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Row 2: Baccha Beats TV & Kids Originals -->
+        <!-- Row 2: Baccha Beats TV & Kids Original -->
         <div class="space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-4">
             <h2 class="font-display text-lg sm:text-xl font-bold text-offwhite tracking-wide">
-              Baccha Beats TV <span class="text-gold">&amp; Kids Originals</span>
+              Baccha Beats TV <span class="text-gold">&amp; Kids Original</span>
             </h2>
-            <a href="https://www.youtube.com/@bacchabeatstv" target="_blank" rel="noopener noreferrer" class="text-xs text-gold hover:text-gold-light font-semibold inline-flex items-center gap-1 transition">
-              Subscribe <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="scrollCarousel('carousel-kids', -340)" aria-label="Scroll Left" class="p-2 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian border border-white/15 transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="scrollCarousel('carousel-kids', 340)" aria-label="Scroll Right" class="p-2 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian border border-white/15 transition">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden flex flex-col cursor-pointer" onclick="openVideoModal('बंदर मामा का ऑटो और जंगल के दोस्त', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Baccha Beats TV • Animated Kids Rhyme')">
+          <div id="carousel-kids" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x scroll-smooth">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden flex flex-col cursor-pointer" onclick="openVideoModal('बंदर मामा का ऑटो और जंगल के दोस्त', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Baccha Beats TV • Animated Kids Rhyme')">
               <div class="aspect-video bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/posters/baccha-beats-tv-channel.png" alt="Baccha Beats TV" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Baccha+Beats+TV';" class="w-full h-full object-cover" />
               </div>
@@ -365,112 +370,108 @@
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> WATCH NOW</span>
               </div>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-3">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Baccha Beats TV</span>
-                <h3 class="font-bold text-sm text-offwhite mt-1.5">Playtime Rhymes — Non-Stop Fun</h3>
-                <p class="text-xs text-offwhite/60 mt-1">Joyful nursery rhymes &amp; kids sing-alongs for toddlers and families.</p>
+                <h3 class="font-bold text-sm text-offwhite mt-2">Playtime Rhymes — Non-Stop Fun</h3>
+                <p class="text-xs text-offwhite/60 mt-1.5 leading-relaxed">Joyful Hindi &amp; English nursery rhymes and sing-alongs for toddlers and families.</p>
               </div>
-              <a href="https://www.youtube.com/@bacchabeatstv" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold hover:text-gold-light"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> OPEN CHANNEL</a>
+              <a href="https://www.youtube.com/@bacchabeatstv" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold hover:text-gold-light"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> WATCH NOW</a>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-3">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Raja Toons Studio</span>
-                <h3 class="font-bold text-sm text-offwhite mt-1.5">Animated Moral Tales</h3>
-                <p class="text-xs text-offwhite/60 mt-1">2D/3D folklore &amp; kids storytelling directed by RAJA OJHA.</p>
+                <h3 class="font-bold text-sm text-offwhite mt-2">Raja Toons Studio — Animated Tales</h3>
+                <p class="text-xs text-offwhite/60 mt-1.5 leading-relaxed">2D/3D folklore and moral stories created &amp; directed by Raja Ojha.</p>
               </div>
               <a href="https://www.youtube.com/@rajatoonsstudio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold hover:text-gold-light"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> OPEN CHANNEL</a>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-3">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Nursery Rhymes</span>
-                <h3 class="font-bold text-sm text-offwhite mt-1.5">Jungle Ke Dost</h3>
-                <p class="text-xs text-offwhite/60 mt-1">Colorful animated animal adventures crafted for young learners.</p>
+                <h3 class="font-bold text-sm text-offwhite mt-2">Jungle Ke Dost — Nursery Rhymes</h3>
+                <p class="text-xs text-offwhite/60 mt-1.5 leading-relaxed">Colorful animated animal adventures crafted for young learners.</p>
               </div>
               <a href="https://www.youtube.com/@bacchabeatstv" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold hover:text-gold-light"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> WATCH SERIES</a>
             </div>
           </div>
         </div>
 
-        <!-- Row 3: Films & Short Films -->
+        <!-- Row 3: Films & Short Film Releases -->
         <div class="space-y-4">
-          <h2 class="font-display text-lg sm:text-xl font-bold text-offwhite tracking-wide">
-            Films <span class="text-gold">&amp; Short Film Releases</span>
-          </h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('MAYA (Short Film)', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Mystery Thriller • 2021 • Starring RAJA OJHA')">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="font-display text-lg sm:text-xl font-bold text-offwhite tracking-wide">
+              Films <span class="text-gold">&amp; Short Film Releases</span>
+            </h2>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="scrollCarousel('carousel-films', -340)" aria-label="Scroll Left" class="p-2 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian border border-white/15 transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="scrollCarousel('carousel-films', 340)" aria-label="Scroll Right" class="p-2 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian border border-white/15 transition">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <div id="carousel-films" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x scroll-smooth">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('MAYA (Short Film)', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Mystery Thriller • 2021 • Starring Raja Ojha')">
               <div class="aspect-video bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/portfolio/filmography-maya.png" alt="MAYA Short Film" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=MAYA+Short+Film';" class="w-full h-full object-cover" />
               </div>
               <div class="p-4 space-y-1">
                 <h3 class="font-bold text-sm text-offwhite">MAYA (Short Film)</h3>
-                <p class="text-xs text-offwhite/60">Mystery Thriller • 2021 • RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Mystery Thriller • 2021 • Raja Ojha</p>
               </div>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('The Park Bench & What’s In The Name', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Short Films • Starring RAJA OJHA')">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('The Park Bench', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Motivational Drama • Starring Raja Ojha')">
               <div class="aspect-video bg-black overflow-hidden">
-                <img src="images/lux-studios-india-complete-assets/portfolio/filmography-park-bench-whats-in-name.png" alt="The Park Bench and What's In The Name" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=The+Park+Bench';" class="w-full h-full object-cover" />
+                <img src="images/lux-studios-india-complete-assets/portfolio/filmography-park-bench-whats-in-name.png" alt="The Park Bench" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=The+Park+Bench';" class="w-full h-full object-cover" />
               </div>
               <div class="p-4 space-y-1">
                 <h3 class="font-bold text-sm text-offwhite">THE PARK BENCH</h3>
-                <p class="text-xs text-offwhite/60">Motivational Drama • RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Motivational Drama • Award Winning</p>
               </div>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('What’s In The Name', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Short Film • By RAJA OJHA')">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('What’s In The Name', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Short Film • By Raja Ojha')">
               <div class="aspect-video bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/portfolio/filmography-collage.png" alt="What's In The Name" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Whats+In+The+Name';" class="w-full h-full object-cover" />
               </div>
               <div class="p-4 space-y-1">
                 <h3 class="font-bold text-sm text-offwhite">WHAT'S IN THE NAME</h3>
-                <p class="text-xs text-offwhite/60">A Film by RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Father-Daughter Story by Raja Ojha</p>
               </div>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Spaceman (Idea) & Trahimaam', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Concept & Devotional • RAJA OJHA')">
+            <div class="poster-card snap-start shrink-0 w-72 sm:w-80 bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Trahimaam — Shiv Bhajan', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Devotional Video • Raja Ojha')">
               <div class="aspect-video bg-black overflow-hidden">
-                <img src="images/lux-studios-india-complete-assets/portfolio/filmography-spaceman-trahimaam.png" alt="Spaceman and Trahimaam" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Trahimaam+%26+Spaceman';" class="w-full h-full object-cover" />
+                <img src="images/lux-studios-india-complete-assets/portfolio/filmography-spaceman-trahimaam.png" alt="Trahimaam" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Trahimaam';" class="w-full h-full object-cover" />
               </div>
               <div class="p-4 space-y-1">
-                <h3 class="font-bold text-sm text-offwhite">TRAHIMAAM &amp; SPACEMAN</h3>
-                <p class="text-xs text-offwhite/60">Shiv Bhajan &amp; Sci-Fi Concept</p>
+                <h3 class="font-bold text-sm text-offwhite">TRAHIMAAM</h3>
+                <p class="text-xs text-offwhite/60">Shiv Bhajan Devotional Video</p>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- Framed Page 1 Mockup Showcase -->
-        <div class="mockup-showcase rounded-3xl p-4 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Mockup • Page 01 / 07</span>
-              <h2 class="font-display text-sm sm:text-base font-bold text-offwhite">Home Page Visual Layout</h2>
-            </div>
-            <span class="text-[11px] text-offwhite/60 inline-flex items-center gap-1"><i data-lucide="zoom-in" class="w-3.5 h-3.5 text-gold"></i> Click to zoom</span>
-          </div>
-          <button type="button" onclick="openImageLightbox('images/lux-studios-india-complete-assets/mockups/page-1-home.png', '01 — Home Page Visual Mockup (LUX Studios India)')" class="block w-full aspect-[16/10] rounded-2xl overflow-hidden bg-black border border-white/10 group cursor-zoom-in">
-            <img src="images/lux-studios-india-complete-assets/mockups/page-1-home.png" alt="Home Page Visual Mockup" onerror="this.onerror=null;this.src='https://placehold.co/1280x720/141414/D4AF37?text=01+Home+Page+Mockup';" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
-          </button>
         </div>
       </div>
     </section>
 
     <!-- ===================================================== -->
-    <!-- VIEW 2: PRODUCTION                                    -->
+    <!-- VIEW 2: PRODUCTION HOUSE                              -->
     <!-- ===================================================== -->
     <section id="view-production" class="view-section">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">LUX Studios India</span>
             <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-offwhite mt-1">PRODUCTION HOUSE</h1>
             <p class="text-offwhite/70 mt-2 text-sm sm:text-base max-w-2xl">
-              Music Videos, Short Films &amp; Digital Content Creation — Produced and led by <strong class="text-gold-light">RAJA OJHA</strong> in Mumbai, India.
+              Music Videos, Films &amp; Digital Content Creation • Mumbai, India. Produced and led by <strong class="text-gold-light">RAJA OJHA</strong>.
             </p>
           </div>
-          <!-- Filter Pills -->
+          <!-- Filter Tabs -->
           <div id="prod-filters" class="flex flex-wrap gap-2">
             <button type="button" onclick="filterProduction('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian transition">All Works</button>
             <button type="button" onclick="filterProduction('music')" data-filter="music" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-offwhite/85 hover:bg-white/20 transition">Music Videos</button>
-            <button type="button" onclick="filterProduction('films')" data-filter="films" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-offwhite/85 hover:bg-white/20 transition">Short Films</button>
+            <button type="button" onclick="filterProduction('films')" data-filter="films" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-offwhite/85 hover:bg-white/20 transition">Short Films &amp; Cinema</button>
             <button type="button" onclick="filterProduction('channels')" data-filter="channels" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-offwhite/85 hover:bg-white/20 transition">YouTube Channels</button>
           </div>
         </div>
@@ -479,98 +480,107 @@
         <div class="prod-group space-y-4" data-category="music">
           <h2 class="font-display text-lg font-bold text-gold uppercase tracking-wider">Music Video Production</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Meri Jaan', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Starring RAJA OJHA')">
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Meri Jaan', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Directed by Anshu Mishra • Starring Raja Ojha')">
               <div class="aspect-[4/3] bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/posters/meri-jaan-vertical.png" alt="Meri Jaan" onerror="this.onerror=null;this.src='https://placehold.co/480x360/141414/D4AF37?text=Meri+Jaan';" class="w-full h-full object-cover object-top" />
               </div>
               <div class="p-3.5 space-y-1">
                 <h3 class="font-bold text-sm text-offwhite">MERI JAAN</h3>
-                <p class="text-[11px] text-offwhite/60">Starring RAJA OJHA</p>
+                <p class="text-[11px] text-offwhite/60">Starring Raja Ojha</p>
+                <span class="text-[10px] font-bold text-gold">YouTube • Watch Now</span>
               </div>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Raasleela', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Starring RAJA OJHA')">
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Raasleela', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Directed by Anshu Mishra • Starring Raja Ojha')">
               <div class="aspect-[4/3] bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/posters/raasleela-landscape.png" alt="Raasleela" onerror="this.onerror=null;this.src='https://placehold.co/480x360/141414/D4AF37?text=Raasleela';" class="w-full h-full object-cover" />
               </div>
               <div class="p-3.5 space-y-1">
                 <h3 class="font-bold text-sm text-offwhite">RAASLEELA</h3>
-                <p class="text-[11px] text-offwhite/60">Starring RAJA OJHA</p>
+                <p class="text-[11px] text-offwhite/60">Starring Raja Ojha</p>
+                <span class="text-[10px] font-bold text-gold">YouTube • Watch Now</span>
               </div>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Kajra Ke Dhaaar', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Featuring RAJA OJHA')">
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Kajra Ke Dhaaar', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Music Video • Featuring Raja Ojha')">
               <div class="aspect-[4/3] bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/posters/kajra-ke-dhaaar-landscape.png" alt="Kajra Ke Dhaaar" onerror="this.onerror=null;this.src='https://placehold.co/480x360/141414/D4AF37?text=Kajra+Ke+Dhaaar';" class="w-full h-full object-cover" />
               </div>
               <div class="p-3.5 space-y-1">
                 <h3 class="font-bold text-sm text-offwhite">KAJRA KE DHAAAR</h3>
-                <p class="text-[11px] text-offwhite/60">Featuring RAJA OJHA</p>
+                <p class="text-[11px] text-offwhite/60">Featuring Raja Ojha</p>
+                <span class="text-[10px] font-bold text-gold">YouTube • Watch Now</span>
               </div>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Maal Ba Maal Ba', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Directed by RAJA OJHA')">
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Maal Ba Maal Ba', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Directed by & Starring Raja Ojha')">
               <div class="aspect-[4/3] bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/posters/maal-ba-maal-ba-clean-art.png" alt="Maal Ba Maal Ba" onerror="this.onerror=null;this.src='https://placehold.co/480x360/141414/D4AF37?text=Maal+Ba+Maal+Ba';" class="w-full h-full object-cover" />
               </div>
               <div class="p-3.5 space-y-1">
                 <h3 class="font-bold text-sm text-offwhite">MAAL BA MAAL BA</h3>
-                <p class="text-[11px] text-offwhite/60">Directed by RAJA OJHA</p>
+                <p class="text-[11px] text-offwhite/60">Directed by Raja Ojha</p>
+                <span class="text-[10px] font-bold text-gold">YouTube • Watch Now</span>
               </div>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Trahimaam', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Shiv Bhajan • RAJA OJHA')">
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Trahimaam', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Shiv Bhajan Devotional • Raja Ojha')">
               <div class="aspect-[4/3] bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/posters/maal-ba-maal-ba-vertical.png" alt="Trahimaam" onerror="this.onerror=null;this.src='https://placehold.co/480x360/141414/D4AF37?text=Trahimaam';" class="w-full h-full object-cover object-top" />
               </div>
               <div class="p-3.5 space-y-1">
                 <h3 class="font-bold text-sm text-offwhite">TRAHIMAAM</h3>
-                <p class="text-[11px] text-offwhite/60">Shiv Bhajan • RAJA OJHA</p>
+                <p class="text-[11px] text-offwhite/60">Shiv Bhajan • Raja Ojha</p>
+                <span class="text-[10px] font-bold text-gold">YouTube • Watch Now</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Short Films Group -->
+        <!-- Films & Short Films Group -->
         <div class="prod-group space-y-4" data-category="films">
           <h2 class="font-display text-lg font-bold text-gold uppercase tracking-wider">Films &amp; Short Films</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('MAYA (Short Film)', 'https://www.youtube.com/embed/Pl48RIbQpF4', '2021 • Starring RAJA OJHA')">
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('MAYA (Short Film)', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Short Film • 2021 • Starring Raja Ojha')">
               <div class="aspect-video bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/portfolio/filmography-maya.png" alt="MAYA" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=MAYA';" class="w-full h-full object-cover" />
               </div>
-              <div class="p-4 space-y-1">
+              <div class="p-4 space-y-1.5">
                 <h3 class="font-bold text-sm text-offwhite">MAYA</h3>
-                <p class="text-xs text-offwhite/60">Short Film • 2021 • RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Short Film • 2021 • Starring Raja Ojha as Raghav</p>
+                <span class="text-[11px] font-bold text-gold">Watch Film</span>
               </div>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('The Park Bench', 'https://www.youtube.com/embed/Pl48RIbQpF4', '2020 • Starring RAJA OJHA')">
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('The Park Bench', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Short Film • 2020 • Starring Raja Ojha')">
               <div class="aspect-video bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/portfolio/filmography-park-bench-whats-in-name.png" alt="The Park Bench" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=The+Park+Bench';" class="w-full h-full object-cover" />
               </div>
-              <div class="p-4 space-y-1">
+              <div class="p-4 space-y-1.5">
                 <h3 class="font-bold text-sm text-offwhite">THE PARK BENCH</h3>
-                <p class="text-xs text-offwhite/60">Short Film • 2020 • RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Short Film • 2020 • Motivational Drama</p>
+                <span class="text-[11px] font-bold text-gold">Watch Film</span>
               </div>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('What’s In The Name', 'https://www.youtube.com/embed/Pl48RIbQpF4', '2020 • A Film by RAJA OJHA')">
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('What’s In The Name', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Short Film • 2020 • A Film by Raja Ojha')">
               <div class="aspect-video bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/portfolio/filmography-collage.png" alt="What's In The Name" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Whats+In+The+Name';" class="w-full h-full object-cover" />
               </div>
-              <div class="p-4 space-y-1">
+              <div class="p-4 space-y-1.5">
                 <h3 class="font-bold text-sm text-offwhite">WHAT'S IN THE NAME</h3>
-                <p class="text-xs text-offwhite/60">Short Film • 2020 • RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Short Film • 2020 • A Film by Raja Ojha</p>
+                <span class="text-[11px] font-bold text-gold">Watch Film</span>
               </div>
             </div>
-            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('SPACEMAN (Idea)', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Experimental Short Concept • RAJA OJHA')">
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('SPACEMAN (Idea)', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Experimental Short Concept • Raja Ojha')">
               <div class="aspect-video bg-black overflow-hidden">
                 <img src="images/lux-studios-india-complete-assets/portfolio/filmography-spaceman-trahimaam.png" alt="Spaceman" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=SPACEMAN';" class="w-full h-full object-cover" />
               </div>
-              <div class="p-4 space-y-1">
+              <div class="p-4 space-y-1.5">
                 <h3 class="font-bold text-sm text-offwhite">SPACEMAN (Idea)</h3>
-                <p class="text-xs text-offwhite/60">Short Concept • 2021 • RAJA OJHA</p>
+                <p class="text-xs text-offwhite/60">Short Film Concept • 2021 • Raja Ojha</p>
+                <span class="text-[11px] font-bold text-gold">Watch Concept</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- YouTube Channels Group -->
+        <!-- Official YouTube Channels Group -->
         <div class="prod-group space-y-4" data-category="channels">
           <h2 class="font-display text-lg font-bold text-gold uppercase tracking-wider">Official YouTube Channels &amp; Networks</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -578,16 +588,16 @@
               <img src="images/lux-studios-india-complete-assets/posters/baccha-beats-tv-channel.png" alt="Baccha Beats TV" onerror="this.onerror=null;this.src='https://placehold.co/96x96/141414/D4AF37?text=BBTV';" class="w-16 h-16 rounded-full object-cover border border-gold/40 shrink-0" />
               <div class="space-y-1 min-w-0">
                 <h3 class="font-bold text-sm text-offwhite truncate">BACCHA BEATS TV</h3>
-                <p class="text-xs text-offwhite/60">@bacchabeatstv • Kids Rhymes</p>
-                <a href="https://www.youtube.com/@bacchabeatstv" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold uppercase transition">Subscribe</a>
+                <p class="text-xs text-offwhite/60">@bacchabeatstv • 8K+ Subscribers</p>
+                <a href="https://www.youtube.com/@bacchabeatstv" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold uppercase transition">Subscribe on YouTube</a>
               </div>
             </div>
             <div class="bg-charcoal border border-white/10 hover:border-gold/50 rounded-2xl p-5 flex items-center gap-4 transition">
-              <img src="images/lux-studios-india-complete-assets/portfolio/raaja-actor-banner.png" alt="RAJA OJHA Official" onerror="this.onerror=null;this.src='https://placehold.co/96x96/141414/D4AF37?text=RO';" class="w-16 h-16 rounded-full object-cover border border-gold/40 shrink-0" />
+              <img src="images/lux-studios-india-complete-assets/portfolio/raaja-actor-banner.png" alt="Raja Ojha Official" onerror="this.onerror=null;this.src='https://placehold.co/96x96/141414/D4AF37?text=RO';" class="w-16 h-16 rounded-full object-cover border border-gold/40 shrink-0" />
               <div class="space-y-1 min-w-0">
                 <h3 class="font-bold text-sm text-offwhite truncate">RAJA OJHA OFFICIAL</h3>
-                <p class="text-xs text-offwhite/60">@rajasuperstar777 • Entertainment</p>
-                <a href="https://www.youtube.com/@rajasuperstar777" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold uppercase transition">Subscribe</a>
+                <p class="text-xs text-offwhite/60">Music Video &amp; Entertainment Hub</p>
+                <a href="https://www.youtube.com/@luxstudiosindia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold uppercase transition">Subscribe on YouTube</a>
               </div>
             </div>
             <div class="bg-charcoal border border-white/10 hover:border-gold/50 rounded-2xl p-5 flex items-center gap-4 transition">
@@ -595,24 +605,10 @@
               <div class="space-y-1 min-w-0">
                 <h3 class="font-bold text-sm text-offwhite truncate">RAJA TOONS STUDIO</h3>
                 <p class="text-xs text-offwhite/60">@rajatoonsstudio • 2D/3D Animation</p>
-                <a href="https://www.youtube.com/@rajatoonsstudio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold uppercase transition">Subscribe</a>
+                <a href="https://www.youtube.com/@rajatoonsstudio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold uppercase transition">Subscribe on YouTube</a>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- Framed Page 2 Mockup Showcase -->
-        <div class="mockup-showcase rounded-3xl p-4 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Mockup • Page 02 / 07</span>
-              <h2 class="font-display text-sm sm:text-base font-bold text-offwhite">Production House Visual Layout</h2>
-            </div>
-            <span class="text-[11px] text-offwhite/60 inline-flex items-center gap-1"><i data-lucide="zoom-in" class="w-3.5 h-3.5 text-gold"></i> Click to zoom</span>
-          </div>
-          <button type="button" onclick="openImageLightbox('images/lux-studios-india-complete-assets/mockups/page-2-production.png', '02 — Production House Visual Mockup (LUX Studios India)')" class="block w-full aspect-[16/10] rounded-2xl overflow-hidden bg-black border border-white/10 group cursor-zoom-in">
-            <img src="images/lux-studios-india-complete-assets/mockups/page-2-production.png" alt="Production House Visual Mockup" onerror="this.onerror=null;this.src='https://placehold.co/1280x720/141414/D4AF37?text=02+Production+House+Mockup';" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
-          </button>
         </div>
       </div>
     </section>
@@ -626,8 +622,13 @@
           <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">Agency &amp; Representation</span>
           <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-offwhite">SERVICES &amp; TALENT</h1>
           <p class="text-offwhite/70 text-sm sm:text-base">
-            Digital Marketing Solutions, Meta Ad Campaigns, PR &amp; Exclusive Actor Representation in Mumbai, India.
+            Digital Marketing Solutions, Ad Campaigns, PR &amp; Actor Representation • Mumbai, India.
           </p>
+          <div class="pt-2">
+            <button type="button" onclick="showToast('Studio Portfolio PDF request sent! Check luxstudiosindia@gmail.com.')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold/15 border border-gold/50 text-gold text-xs font-bold uppercase tracking-wider hover:bg-gold hover:text-obsidian transition">
+              <i data-lucide="file-text" class="w-4 h-4"></i> LUX Studio's Portfolio PDF Available
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -637,7 +638,7 @@
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <h2 class="font-display text-xl font-bold text-offwhite">START-UP KIT</h2>
-                  <p class="text-xs text-offwhite/60">Complete Digital Launch Package</p>
+                  <p class="text-xs text-offwhite/60">Complete Start-Up Package</p>
                 </div>
                 <div class="text-right bg-gold/15 border border-gold/40 rounded-xl px-3 py-1.5">
                   <span class="block font-bold text-gold text-base">₹6,600/-</span>
@@ -669,67 +670,53 @@
                     <span class="block text-xs font-bold text-offwhite">A. Trial (7 Days)</span>
                     <span class="block text-[11px] text-offwhite/60">Est. 5–10 Leads / Day</span>
                   </div>
-                  <span class="text-gold font-bold text-sm">₹6,999/-</span>
+                  <span class="text-gold font-bold text-sm">₹6,999/- <span class="text-[9px] text-offwhite/60">+GST</span></span>
                 </div>
                 <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3.5 flex items-center justify-between">
                   <div>
                     <span class="block text-xs font-bold text-offwhite">B. Monthly Basic (30 Days)</span>
                     <span class="block text-[11px] text-offwhite/60">Est. 5–10 Leads / Day</span>
                   </div>
-                  <span class="text-gold font-bold text-sm">₹30,996/-</span>
+                  <span class="text-gold font-bold text-sm">₹30,996/- <span class="text-[9px] text-offwhite/60">+GST</span></span>
                 </div>
                 <div class="bg-obsidian/80 border border-gold/40 rounded-xl p-3.5 flex items-center justify-between">
                   <div>
                     <span class="block text-xs font-bold text-gold-light">C. Monthly Pro (30 Days)</span>
                     <span class="block text-[11px] text-offwhite/60">Est. 10–25 Leads / Day</span>
                   </div>
-                  <span class="text-gold font-bold text-sm">₹49,996/-</span>
+                  <span class="text-gold font-bold text-sm">₹49,996/- <span class="text-[9px] text-offwhite/60">+GST</span></span>
                 </div>
               </div>
             </div>
             <button type="button" onclick="navigateTo('contact')" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-gold/40 text-gold font-bold text-xs uppercase tracking-wider transition">Inquire for Leads</button>
           </div>
 
-          <!-- Digital Marketing Solutions Sample Image -->
+          <!-- Advertising Sample & Case Studies -->
           <div class="lg:col-span-4 bg-charcoal border border-white/10 rounded-3xl p-6 flex flex-col justify-between space-y-4">
-            <h2 class="font-display text-lg font-bold text-offwhite">ADVERTISING SAMPLE</h2>
-            <button type="button" onclick="openImageLightbox('images/lux-studios-india-complete-assets/portfolio/digital-marketing-solutions.png', 'Digital Marketing Solutions — LUX Studios India')" class="block w-full aspect-[4/3] rounded-2xl overflow-hidden bg-black border border-white/10 cursor-zoom-in group">
-              <img src="images/lux-studios-india-complete-assets/portfolio/digital-marketing-solutions.png" alt="Digital Marketing Solutions" onerror="this.onerror=null;this.src='https://placehold.co/640x480/141414/D4AF37?text=Digital+Marketing';" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            </button>
-            <p class="text-xs text-offwhite/65">Click to inspect our full Meta Ads &amp; lead-generation campaign creative.</p>
+            <h2 class="font-display text-lg font-bold text-offwhite">ADVERTISING SAMPLE &amp; CASE STUDIES</h2>
+            <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-black border border-white/10">
+              <img src="images/lux-studios-india-complete-assets/portfolio/digital-marketing-solutions.png" alt="Digital Marketing Solutions" onerror="this.onerror=null;this.src='https://placehold.co/640x480/141414/D4AF37?text=Meta+Ads+Case+Study';" class="w-full h-full object-cover" />
+            </div>
+            <p class="text-xs text-offwhite/65">High-converting Facebook &amp; Instagram lead generation creatives tailored for Mumbai &amp; pan-India brands.</p>
           </div>
         </div>
 
-        <!-- Talent Representation Spotlight -->
+        <!-- Talent Management & Representation Card -->
         <div class="bg-gradient-to-r from-charcoal via-obsidian to-charcoal border border-gold/40 rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
           <div class="md:col-span-5 aspect-[16/10] md:aspect-auto md:h-full bg-black overflow-hidden">
-            <img src="images/lux-studios-india-complete-assets/portfolio/raaja-actor-banner.png" alt="RAJA OJHA Actor Banner" onerror="this.onerror=null;this.src='https://placehold.co/640x480/141414/D4AF37?text=RAJA+OJHA';" class="w-full h-full object-cover object-top" />
+            <img src="images/lux-studios-india-complete-assets/portfolio/raaja-actor-banner.png" alt="Raja Ojha" onerror="this.onerror=null;this.src='https://placehold.co/640x480/141414/D4AF37?text=RAJA+OJHA';" class="w-full h-full object-cover object-top" />
           </div>
           <div class="md:col-span-7 p-6 sm:p-8 space-y-4">
-            <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Exclusive Talent Representation</span>
+            <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Talent Management &amp; Representation</span>
             <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-offwhite">RAJA OJHA</h2>
             <p class="text-sm text-offwhite/80 leading-relaxed">
-              Lead Actor • Theatre Performer • Anchor • Voice Artist • Filmmaker. Member of CINTAA (#36829), trained at Zee Institute of Media and Arts (ZIMA), Mumbai. Available for feature films, web series, commercials, live theatre, and voice-over projects.
+              Actor / Anchor / Voice Artist / Filmmaker • Member of CINTAA (#36829) • IMDb Certified Actor • Training: Zee Institute of Media and Arts (ZIMA), Mumbai. Available for feature films, web series, commercials, live theatre, and voice-over projects.
             </p>
             <div class="flex flex-wrap gap-3 pt-1">
-              <button type="button" onclick="navigateTo('raja-ojha')" class="btn-gold px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">View Full Profile</button>
+              <button type="button" onclick="navigateTo('raja-ojha')" class="btn-gold px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">Book Talent / View Profile</button>
               <button type="button" onclick="navigateTo('contact')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-offwhite text-xs font-semibold uppercase tracking-wider transition">Casting Inquiry</button>
             </div>
           </div>
-        </div>
-
-        <!-- Framed Page 3 Mockup Showcase -->
-        <div class="mockup-showcase rounded-3xl p-4 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Mockup • Page 03 / 07</span>
-              <h2 class="font-display text-sm sm:text-base font-bold text-offwhite">Services &amp; Talent Visual Layout</h2>
-            </div>
-            <span class="text-[11px] text-offwhite/60 inline-flex items-center gap-1"><i data-lucide="zoom-in" class="w-3.5 h-3.5 text-gold"></i> Click to zoom</span>
-          </div>
-          <button type="button" onclick="openImageLightbox('images/lux-studios-india-complete-assets/mockups/page-3-services.png', '03 — Services & Talent Visual Mockup (LUX Studios India)')" class="block w-full aspect-[16/10] rounded-2xl overflow-hidden bg-black border border-white/10 group cursor-zoom-in">
-            <img src="images/lux-studios-india-complete-assets/mockups/page-3-services.png" alt="Services and Talent Visual Mockup" onerror="this.onerror=null;this.src='https://placehold.co/1280x720/141414/D4AF37?text=03+Services+%26+Talent+Mockup';" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
-          </button>
         </div>
       </div>
     </section>
@@ -739,16 +726,16 @@
     <!-- ===================================================== -->
     <section id="view-ntg" class="view-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-        <!-- Header & Showreel Still -->
         <div class="text-center max-w-3xl mx-auto space-y-3">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Powered by LUX Studios • Est. 2018</span>
           <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-offwhite">NATARAJA THEATRE GROUP</h1>
           <p class="text-offwhite/70 text-sm sm:text-base">
-            Preserving Heritage, Igniting Modern Stage Craft — Award-Winning Live Theatre Company in Mumbai, India.
+            Preserving Heritage, Igniting Modern Stage Craft • Award-Winning Live Theatre Company • Mumbai, India
           </p>
         </div>
 
-        <button type="button" onclick="openVideoModal('NTG Official Showreel (2018–2027)', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Nataraja Theatre Group • Starring RAJA OJHA')" class="relative block w-full aspect-[21/9] rounded-3xl overflow-hidden bg-black border border-gold/40 group">
+        <!-- Showreel Banner -->
+        <button type="button" onclick="openVideoModal('NTG Official Showreel (2018–2027)', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Nataraja Theatre Group • Starring Raja Ojha')" class="relative block w-full aspect-[21/9] rounded-3xl overflow-hidden bg-black border border-gold/40 group">
           <img src="images/lux-studios-india-complete-assets/portfolio/ntg-stage-still.png" alt="NTG Stage Showreel" onerror="this.onerror=null;this.src='https://placehold.co/1280x540/141414/D4AF37?text=NTG+Stage+Showreel';" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" />
           <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-transparent flex flex-col items-center justify-center gap-3">
             <span class="w-16 h-16 rounded-full bg-gold/90 text-obsidian flex items-center justify-center shadow-2xl group-hover:scale-110 transition">
@@ -769,12 +756,12 @@
               <div class="p-6 space-y-2">
                 <span class="text-[10px] font-bold uppercase tracking-widest text-gold">February 2027 Run • 1-Hour Format</span>
                 <h2 class="font-display text-xl font-bold text-offwhite">1. SHAVA AUR SHIVA</h2>
-                <p class="text-xs text-offwhite/70 leading-relaxed">Starring <strong class="text-gold-light">RAJA OJHA</strong> as Shiva. Original music, high-energy physical theatre, and live Tandava.</p>
+                <p class="text-xs text-offwhite/70 leading-relaxed">Starring &amp; Directed by <strong class="text-gold-light">Raja Ojha</strong>. Original Music &amp; Live Tandava.</p>
               </div>
             </div>
             <div class="px-6 pb-6 flex gap-2">
               <button type="button" onclick="openBookingModal('Shava aur Shiva')" class="btn-gold flex-1 py-2.5 rounded-xl text-xs font-bold uppercase">Book Tickets</button>
-              <button type="button" onclick="openVideoModal('Shava aur Shiva — Trailer', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Live Stage Footage • RAJA OJHA')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-offwhite text-xs font-semibold transition">Trailer</button>
+              <button type="button" onclick="openVideoModal('Shava aur Shiva — Trailer', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Live Stage Footage • Raja Ojha')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-offwhite text-xs font-semibold transition">Watch Trailer</button>
             </div>
           </div>
           <!-- Play 2 -->
@@ -784,14 +771,14 @@
                 <img src="images/lux-studios-india-complete-assets/portfolio/ntg-stage-still.png" alt="Kaliyuga" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Kaliyuga';" class="w-full h-full object-cover" />
               </div>
               <div class="p-6 space-y-2">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Contemporary Mythology</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Epic Contemporary Mythology</span>
                 <h2 class="font-display text-xl font-bold text-offwhite">2. KALIYUGA</h2>
-                <p class="text-xs text-offwhite/70 leading-relaxed">Starring <strong class="text-gold-light">RAJA OJHA</strong> &amp; Ensemble. Intense physical theatre, live drums, and modern mythological adaptation.</p>
+                <p class="text-xs text-offwhite/70 leading-relaxed">Starring <strong class="text-gold-light">Raja Ojha</strong> &amp; Ensemble. High-energy physical theatre, live drums, and ancient text adaptation.</p>
               </div>
             </div>
             <div class="px-6 pb-6 flex gap-2">
               <button type="button" onclick="openBookingModal('Kaliyuga')" class="btn-gold flex-1 py-2.5 rounded-xl text-xs font-bold uppercase">Book Tickets</button>
-              <button type="button" onclick="openVideoModal('Kaliyuga — Live Reel', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Live Stage Footage • RAJA OJHA')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-offwhite text-xs font-semibold transition">Trailer</button>
+              <button type="button" onclick="openVideoModal('Kaliyuga — Live Reel', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Live Stage Footage • Raja Ojha')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-offwhite text-xs font-semibold transition">Watch Trailer</button>
             </div>
           </div>
           <!-- Play 3 -->
@@ -803,28 +790,26 @@
               <div class="p-6 space-y-2">
                 <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Mythological Stage Classic</span>
                 <h2 class="font-display text-xl font-bold text-offwhite">3. RAAI KA RAAVAN</h2>
-                <p class="text-xs text-offwhite/70 leading-relaxed">Starring <strong class="text-gold-light">RAJA OJHA</strong> as Raavan. Live classical score and gripping dramatic conflict on stage.</p>
+                <p class="text-xs text-offwhite/70 leading-relaxed">Starring <strong class="text-gold-light">Raja Ojha</strong> as Raavan. Directed by Anshu Mishra • Live classical orchestra.</p>
               </div>
             </div>
             <div class="px-6 pb-6 flex gap-2">
               <button type="button" onclick="openBookingModal('Raai Ka Raavan')" class="btn-gold flex-1 py-2.5 rounded-xl text-xs font-bold uppercase">Book Tickets</button>
-              <button type="button" onclick="openVideoModal('Raai Ka Raavan — Stage Reel', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Live Theatre Reel • RAJA OJHA')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-offwhite text-xs font-semibold transition">Trailer</button>
+              <button type="button" onclick="openVideoModal('Raai Ka Raavan — Stage Reel', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Live Theatre Reel • Raja Ojha')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-offwhite text-xs font-semibold transition">Watch Trailer</button>
             </div>
           </div>
         </div>
 
-        <!-- Framed Page 4 Mockup Showcase -->
-        <div class="mockup-showcase rounded-3xl p-4 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Mockup • Page 04 / 07</span>
-              <h2 class="font-display text-sm sm:text-base font-bold text-offwhite">Nataraja Theatre Group (NTG) Visual Layout</h2>
-            </div>
-            <span class="text-[11px] text-offwhite/60 inline-flex items-center gap-1"><i data-lucide="zoom-in" class="w-3.5 h-3.5 text-gold"></i> Click to zoom</span>
+        <!-- Group Bookings Strip -->
+        <div class="bg-charcoal border border-gold/30 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+          <div class="flex items-center gap-3 text-offwhite/85">
+            <i data-lucide="users" class="w-5 h-5 text-gold shrink-0"></i>
+            <span><strong class="text-gold">GROUP BOOKINGS &amp; SCHOOL/COLLEGE SHOWS</strong> • Mumbai, India</span>
           </div>
-          <button type="button" onclick="openImageLightbox('images/lux-studios-india-complete-assets/mockups/page-4-ntg.png', '04 — Nataraja Theatre Group Visual Mockup (LUX Studios India)')" class="block w-full aspect-[16/10] rounded-2xl overflow-hidden bg-black border border-white/10 group cursor-zoom-in">
-            <img src="images/lux-studios-india-complete-assets/mockups/page-4-ntg.png" alt="NTG Theatre Visual Mockup" onerror="this.onerror=null;this.src='https://placehold.co/1280x720/141414/D4AF37?text=04+NTG+Theatre+Mockup';" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
-          </button>
+          <div class="flex flex-wrap items-center gap-4 text-gold-light font-semibold">
+            <a href="mailto:luxstudiosindia@gmail.com" class="hover:underline">luxstudiosindia@gmail.com</a>
+            <a href="tel:+919619433108" class="hover:underline">+91-9619433108</a>
+          </div>
         </div>
       </div>
     </section>
@@ -835,63 +820,70 @@
     <section id="view-newsletter" class="view-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
         <div class="max-w-3xl">
-          <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">Stay Connected</span>
+          <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">Community Updates &amp; Discussions</span>
           <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-offwhite mt-1">NEWSLETTER &amp; COMMUNITY</h1>
           <p class="text-offwhite/70 mt-2 text-sm sm:text-base">
-            Get insider updates on upcoming theatre runs, music video premieres, auditions, and Baccha Beats TV releases.
+            Stay connected with LUX Studios India, Nataraja Theatre Group &amp; Baccha Beats TV.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Newsletter Form -->
-          <div class="lg:col-span-5 bg-charcoal border border-gold/30 rounded-3xl p-6 sm:p-8 space-y-5">
-            <h2 class="font-display text-xl font-bold text-offwhite">Subscribe for Updates</h2>
-            <form onsubmit="handleNewsletterSubmit(event)" class="space-y-4">
-              <input id="nl-name" type="text" required placeholder="Your Full Name" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition" />
-              <input id="nl-email" type="email" required placeholder="Enter Your Email Address" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition" />
-              <div class="flex flex-wrap gap-3 text-xs text-offwhite/80">
-                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="accent-[#D4AF37]" /> Theatre (NTG)</label>
-                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="accent-[#D4AF37]" /> Film &amp; Music</label>
-                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="accent-[#D4AF37]" /> Baccha Beats TV</label>
+          <!-- Left: Newsletter Signup & Social Feed Highlights -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-charcoal border border-gold/30 rounded-3xl p-6 sm:p-8 space-y-5">
+              <h2 class="font-display text-xl font-bold text-offwhite">Subscribe to Our Newsletter</h2>
+              <form onsubmit="handleNewsletterSubmit(event)" class="space-y-4">
+                <input id="nl-name" type="text" required placeholder="Your Full Name" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition" />
+                <input id="nl-email" type="email" required placeholder="Enter Your Email Address" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition" />
+                <div class="flex flex-wrap gap-3 text-xs text-offwhite/80">
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="accent-[#D4AF37]" /> Theatre (NTG)</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="accent-[#D4AF37]" /> Film &amp; Music Videos</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="accent-[#D4AF37]" /> Kids Content (Baccha Beats TV)</label>
+                </div>
+                <button type="submit" class="btn-gold w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider">Subscribe Now</button>
+              </form>
+              <p class="text-[11px] text-offwhite/55">Join 12,500+ subscribers • Weekly insider updates • Zero spam</p>
+            </div>
+
+            <!-- Social Feed Highlights -->
+            <div class="bg-charcoal border border-white/10 rounded-3xl p-6 space-y-4">
+              <h3 class="font-display text-sm font-bold text-gold uppercase tracking-wider">Social Feed Highlights (@luxstudiosindia)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-3.5 space-y-2">
+                  <p class="text-offwhite/85">Final rehearsals for <strong>Shava aur Shiva</strong> February 2027 run in Mumbai! #NTG #RajaOjha</p>
+                  <button type="button" onclick="toggleFeedLike(this, 1842)" class="inline-flex items-center gap-1.5 text-offwhite/60 hover:text-gold transition">
+                    <i data-lucide="heart" class="w-3.5 h-3.5"></i> <span>1,842</span>
+                  </button>
+                </div>
+                <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-3.5 space-y-2">
+                  <p class="text-offwhite/85"><strong>Baccha Beats TV</strong> crosses 8K subscribers! Thank you kids &amp; parents!</p>
+                  <button type="button" onclick="toggleFeedLike(this, 945)" class="inline-flex items-center gap-1.5 text-offwhite/60 hover:text-gold transition">
+                    <i data-lucide="heart" class="w-3.5 h-3.5"></i> <span>945</span>
+                  </button>
+                </div>
               </div>
-              <button type="submit" class="btn-gold w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider">Subscribe Now</button>
-            </form>
-            <p class="text-[11px] text-offwhite/55">Join 12,500+ subscribers • Zero spam • Weekly updates</p>
+            </div>
           </div>
 
-          <!-- Community Comments Board (localStorage persisted) -->
+          <!-- Right: Community Board & Comments (localStorage persisted) -->
           <div class="lg:col-span-7 bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
             <div class="flex items-center justify-between">
-              <h2 class="font-display text-xl font-bold text-offwhite">Community Board</h2>
+              <h2 class="font-display text-xl font-bold text-offwhite">Community Board &amp; Comments</h2>
               <span id="comment-count" class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-bold">0 Comments</span>
             </div>
             <form onsubmit="handleCommentSubmit(event)" class="space-y-3">
               <input id="c-name" type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition" />
-              <textarea id="c-text" rows="2" required placeholder="Write your review, question, or shoutout..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition resize-none"></textarea>
-              <button type="submit" class="btn-gold px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">Post Comment</button>
+              <textarea id="c-text" rows="3" required placeholder="Write your comment, review, or question here..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition resize-none"></textarea>
+              <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">Post Comment</button>
             </form>
-            <div id="comments-list" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+            <div id="comments-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
           </div>
-        </div>
-
-        <!-- Framed Page 5 Mockup Showcase -->
-        <div class="mockup-showcase rounded-3xl p-4 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Mockup • Page 05 / 07</span>
-              <h2 class="font-display text-sm sm:text-base font-bold text-offwhite">Newsletter &amp; Community Hub Visual Layout</h2>
-            </div>
-            <span class="text-[11px] text-offwhite/60 inline-flex items-center gap-1"><i data-lucide="zoom-in" class="w-3.5 h-3.5 text-gold"></i> Click to zoom</span>
-          </div>
-          <button type="button" onclick="openImageLightbox('images/lux-studios-india-complete-assets/mockups/page-5-newsletter.png', '05 — Newsletter & Community Hub Visual Mockup (LUX Studios India)')" class="block w-full aspect-[16/10] rounded-2xl overflow-hidden bg-black border border-white/10 group cursor-zoom-in">
-            <img src="images/lux-studios-india-complete-assets/mockups/page-5-newsletter.png" alt="Newsletter and Community Hub Visual Mockup" onerror="this.onerror=null;this.src='https://placehold.co/1280x720/141414/D4AF37?text=05+Newsletter+%26+Community+Mockup';" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
-          </button>
         </div>
       </div>
     </section>
 
     <!-- ===================================================== -->
-    <!-- VIEW 6: CONTACT US & SUPPORT                          -->
+    <!-- VIEW 6: CONTACT US & SUPPORT (CLEAN 2x2 GRID)         -->
     <!-- ===================================================== -->
     <section id="view-contact" class="view-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
@@ -899,14 +891,18 @@
           <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">Get in Touch</span>
           <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-offwhite mt-1">CONTACT US &amp; SUPPORT</h1>
           <p class="text-offwhite/70 mt-2 text-sm sm:text-base">
-            Connect for film production, digital marketing, casting <strong class="text-gold-light">RAJA OJHA</strong>, or booking Nataraja Theatre Group live shows.
+            Connect with LUX Studios India • Book Tickets • Support Live Theatre &amp; Media Production • Mumbai, India
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Direct Inquiry Form -->
-          <div class="lg:col-span-7 bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5">
-            <h2 class="font-display text-xl font-bold text-offwhite">Send an Inquiry</h2>
+        <!-- Clean 2x2 Real Card Grid (No Screenshot Images) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Card 1: Get In Touch Form -->
+          <div class="bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5">
+            <div>
+              <h2 class="font-display text-xl font-bold text-offwhite">GET IN TOUCH</h2>
+              <p class="text-xs text-offwhite/60 mt-1">Have a project, casting inquiry, or ticket booking request? Drop us a message.</p>
+            </div>
             <form onsubmit="handleContactSubmit(event)" class="space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <input type="text" required placeholder="Full Name" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition" />
@@ -915,54 +911,116 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <input type="tel" placeholder="Phone Number (+91)" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition" />
                 <select class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition">
+                  <option>General Inquiry</option>
                   <option>Film / Music Video Production</option>
                   <option>NTG Theatre Booking</option>
                   <option>Digital Marketing / Meta Leads</option>
-                  <option>Casting RAJA OJHA</option>
-                  <option>General Inquiry</option>
+                  <option>Casting Raja Ojha</option>
                 </select>
               </div>
-              <textarea rows="4" required placeholder="Tell us about your project, dates, or booking request..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition resize-none"></textarea>
-              <button type="submit" class="btn-gold px-7 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider">Send Message</button>
+              <textarea rows="4" required placeholder="Your Message / Inquiry Details..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none transition resize-none"></textarea>
+              <button type="submit" class="btn-gold w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider">Send Message</button>
+              <p class="text-[11px] text-emerald-400 flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i> We typically respond within 24–48 hours.</p>
             </form>
           </div>
 
-          <!-- Support Card & Official Contact Graphic -->
-          <div class="lg:col-span-5 space-y-6">
-            <div class="bg-charcoal border border-gold/40 rounded-3xl p-6 space-y-4">
-              <h2 class="font-display text-lg font-bold text-gold">Support Independent Theatre</h2>
+          <!-- Card 2: Support Independent Theatre & Media (Clean CSS/SVG UPI QR) -->
+          <div class="bg-charcoal border border-gold/40 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-2">
+              <h2 class="font-display text-xl font-bold text-gold">SUPPORT INDEPENDENT THEATRE &amp; MEDIA</h2>
               <p class="text-xs text-offwhite/75 leading-relaxed">
-                Your contributions help produce live cultural theatre, sustain artists, and create free educational kids content on Baccha Beats TV.
+                Your contributions help produce live cultural theatre like <em>Shava aur Shiva</em>, build elaborate sets, sustain artists, and create free educational kids content on Baccha Beats TV.
               </p>
-              <div class="bg-obsidian border border-white/10 rounded-2xl p-4 space-y-1 text-xs">
-                <p class="text-offwhite/70">UPI / Paytm ID:</p>
-                <p class="font-mono font-bold text-gold text-sm">luxstudiosindia@paytm</p>
-                <p class="text-offwhite/70 pt-2">Direct Phone / WhatsApp:</p>
-                <p class="font-semibold text-offwhite">+91-9619433108</p>
-                <p class="text-offwhite/70 pt-2">Email:</p>
-                <p class="font-semibold text-offwhite">luxstudiosindia@gmail.com</p>
-                <p class="text-offwhite/60 pt-1">Mumbai, Maharashtra, India</p>
+            </div>
+            <div class="bg-obsidian border border-gold/30 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-5">
+              <!-- Styled SVG UPI QR Code Placeholder -->
+              <div class="w-28 h-28 bg-white rounded-xl p-2 shrink-0 flex items-center justify-center shadow-lg">
+                <svg viewBox="0 0 100 100" class="w-full h-full text-obsidian" fill="currentColor" aria-label="UPI QR Code">
+                  <rect x="4" y="4" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="12" y="12" width="12" height="12" rx="1"/>
+                  <rect x="68" y="4" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="76" y="12" width="12" height="12" rx="1"/>
+                  <rect x="4" y="68" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="12" y="76" width="12" height="12" rx="1"/>
+                  <rect x="40" y="8" width="8" height="8"/><rect x="52" y="16" width="8" height="8"/>
+                  <rect x="40" y="28" width="8" height="8"/><rect x="8" y="40" width="8" height="8"/>
+                  <rect x="24" y="40" width="12" height="8"/><rect x="44" y="44" width="12" height="12" fill="#D4AF37"/>
+                  <rect x="64" y="40" width="8" height="12"/><rect x="80" y="44" width="12" height="8"/>
+                  <rect x="40" y="64" width="8" height="8"/><rect x="56" y="68" width="12" height="8"/>
+                  <rect x="76" y="64" width="8" height="12"/><rect x="44" y="84" width="12" height="8"/>
+                  <rect x="68" y="84" width="24" height="8"/>
+                </svg>
+              </div>
+              <div class="space-y-2 text-center sm:text-left">
+                <p class="text-[10px] uppercase tracking-widest text-offwhite/60 font-bold">Scan to Contribute / Support</p>
+                <p class="font-mono text-sm font-bold text-gold">luxstudiosindia@paytm</p>
+                <p class="text-xs text-offwhite/80 font-semibold">+91-9619433108</p>
+                <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 pt-1">
+                  <span class="px-2 py-0.5 rounded bg-white/10 text-[9px] font-bold">Paytm</span>
+                  <span class="px-2 py-0.5 rounded bg-white/10 text-[9px] font-bold">Google Pay</span>
+                  <span class="px-2 py-0.5 rounded bg-white/10 text-[9px] font-bold">PhonePe</span>
+                  <span class="px-2 py-0.5 rounded bg-white/10 text-[9px] font-bold">UPI</span>
+                </div>
               </div>
             </div>
-
-            <button type="button" onclick="openImageLightbox('images/lux-studios-india-complete-assets/portfolio/lux-studios-contact-card.png', 'LUX Studios India — Official Contact Card')" class="block w-full rounded-3xl overflow-hidden border border-white/10 hover:border-gold/50 bg-black cursor-zoom-in transition">
-              <img src="images/lux-studios-india-complete-assets/portfolio/lux-studios-contact-card.png" alt="LUX Studios India Contact Card" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Contact+Card';" class="w-full h-auto object-cover" />
+            <button type="button" onclick="copyUpiId()" class="btn-gold w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2">
+              <i data-lucide="copy" class="w-4 h-4"></i> Contribute via UPI (Copy ID)
             </button>
           </div>
-        </div>
 
-        <!-- Framed Page 6 Mockup Showcase -->
-        <div class="mockup-showcase rounded-3xl p-4 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Mockup • Page 06 / 07</span>
-              <h2 class="font-display text-sm sm:text-base font-bold text-offwhite">Contact Us &amp; Support Visual Layout</h2>
-            </div>
-            <span class="text-[11px] text-offwhite/60 inline-flex items-center gap-1"><i data-lucide="zoom-in" class="w-3.5 h-3.5 text-gold"></i> Click to zoom</span>
+          <!-- Card 3: Direct Contact Information -->
+          <div class="bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+            <h2 class="font-display text-xl font-bold text-offwhite">DIRECT CONTACT INFORMATION</h2>
+            <ul class="space-y-3.5 text-sm text-offwhite/85">
+              <li class="flex items-start gap-3">
+                <i data-lucide="mail" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-offwhite/55">Email</span>
+                  <a href="mailto:luxstudiosindia@gmail.com" class="font-semibold hover:text-gold transition">luxstudiosindia@gmail.com</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="phone" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-offwhite/55">Phone / WhatsApp</span>
+                  <a href="tel:+919619433108" class="font-semibold hover:text-gold transition">+91-9619433108</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="map-pin" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-offwhite/55">Location</span>
+                  <span class="font-semibold">Mumbai, India</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="globe" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-offwhite/55">Official Websites</span>
+                  <span class="text-xs text-gold-light">luxstudiosindia.github.io/website | realraaja.weebly.com</span>
+                </div>
+              </li>
+            </ul>
           </div>
-          <button type="button" onclick="openImageLightbox('images/lux-studios-india-complete-assets/mockups/page-6-contact.png', '06 — Contact Us & Support Visual Mockup (LUX Studios India)')" class="block w-full aspect-[16/10] rounded-2xl overflow-hidden bg-black border border-white/10 group cursor-zoom-in">
-            <img src="images/lux-studios-india-complete-assets/mockups/page-6-contact.png" alt="Contact Us and Support Visual Mockup" onerror="this.onerror=null;this.src='https://placehold.co/1280x720/141414/D4AF37?text=06+Contact+Us+%26+Support+Mockup';" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
-          </button>
+
+          <!-- Card 4: Book Tickets & Venue Bookings -->
+          <div class="bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-2">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Nataraja Theatre Group</span>
+              <h2 class="font-display text-xl font-bold text-offwhite">BOOK TICKETS &amp; VENUE BOOKINGS</h2>
+              <p class="text-sm text-offwhite/80 leading-relaxed">
+                <strong>Shava aur Shiva</strong> — Upcoming February 2027 Run. Standard and VIP seating available with Group &amp; Student discounts for schools, colleges, and corporates.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <button type="button" onclick="openBookingModal('Shava aur Shiva')" class="btn-gold w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2">
+                <i data-lucide="ticket" class="w-4 h-4"></i> Book Tickets Now (Online Portal)
+              </button>
+              <a href="tel:+919619433108" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-offwhite text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition">
+                <i data-lucide="phone-call" class="w-4 h-4 text-gold"></i> Corporate / Group Bookings (+91-9619433108)
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -972,12 +1030,12 @@
     <!-- ===================================================== -->
     <section id="view-raja-ojha" class="view-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
-        <!-- Hero Profile Banner -->
-        <div class="bg-gradient-to-br from-charcoal via-obsidian to-charcoal border border-gold/40 rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-5">
-            <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Actor Spotlight • LUX Studios India</span>
+        <!-- High-Contrast Actor Spotlight Hero -->
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-charcoal via-obsidian to-charcoal border border-gold/40 grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-5 relative z-10">
+            <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Actor Profile • LUX Studios India</span>
             <h1 class="font-display text-4xl sm:text-6xl font-extrabold text-offwhite">RAJA <span class="text-gold">OJHA</span></h1>
-            <p class="text-sm sm:text-base text-gold-light font-semibold">Lead Actor • Theatre Performer • Voice Artist • Director</p>
+            <p class="text-sm sm:text-base text-gold-light font-semibold">Screen Name: Raja Ojha • Lead Actor • Theatre Performer • Voice Artist • Director</p>
             <div class="flex flex-wrap items-center gap-2.5 text-xs">
               <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-offwhite font-semibold inline-flex items-center gap-1.5">
                 <i data-lucide="award" class="w-3.5 h-3.5 text-gold"></i> CINTAA Member #36829
@@ -987,72 +1045,127 @@
                 <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold"></i> Mumbai, India
               </span>
             </div>
-            <p class="text-sm text-offwhite/80 leading-relaxed">
-              Trained at Zee Institute of Media and Arts (ZIMA), Mumbai. With over 10 years across stage and screen, <strong class="text-gold-light">RAJA OJHA</strong> specializes in intense physical theatre (<em>Shava aur Shiva</em>), devotional and commercial music videos, and independent cinema.
+            <p class="text-sm text-offwhite/80 leading-relaxed max-w-xl">
+              Born in Jamshedpur, trained at Zee Institute of Media and Arts (ZIMA), Mumbai. Over 10 years on stage and screen, specializing in intense physical theatre (<em>Shava aur Shiva</em>), devotional and commercial music videos, and independent cinema.
             </p>
             <div class="flex flex-wrap gap-3 pt-1">
-              <button type="button" onclick="openVideoModal('RAJA OJHA — Acting Showreel', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Official Showreel • CINTAA #36829')" class="btn-gold px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2">
-                <i data-lucide="play" class="w-4 h-4 fill-current"></i> Watch Showreel
+              <button type="button" onclick="openVideoModal('Raja Ojha — Acting Showreel', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Official Showreel • CINTAA #36829')" class="btn-gold px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i> Watch Acting Showreel
               </button>
-              <button type="button" onclick="navigateTo('contact')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-offwhite text-xs font-semibold uppercase tracking-wider transition">
-                Book RAJA OJHA
+              <button type="button" onclick="showToast('Resume & Headshots request received! We will email you shortly.')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-offwhite text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition">
+                <i data-lucide="download" class="w-4 h-4"></i> Download Resume
               </button>
             </div>
           </div>
-          <div class="lg:col-span-5 space-y-4">
-            <button type="button" onclick="openImageLightbox('images/lux-studios-india-complete-assets/portfolio/raaja-actor-banner.png', 'RAJA OJHA — Official Actor Banner')" class="block w-full aspect-[4/3] rounded-2xl overflow-hidden bg-black border border-gold/40 cursor-zoom-in">
-              <img src="images/lux-studios-india-complete-assets/portfolio/raaja-actor-banner.png" alt="RAJA OJHA Banner" onerror="this.onerror=null;this.src='https://placehold.co/640x480/141414/D4AF37?text=RAJA+OJHA';" class="w-full h-full object-cover object-top" />
-            </button>
-            <button type="button" onclick="openImageLightbox('images/lux-studios-india-complete-assets/portfolio/actor-bio-card.png', 'RAJA OJHA — Official Bio Card')" class="block w-full rounded-2xl overflow-hidden bg-black border border-white/15 hover:border-gold/50 cursor-zoom-in transition">
-              <img src="images/lux-studios-india-complete-assets/portfolio/actor-bio-card.png" alt="RAJA OJHA Bio Card" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Actor+Bio+Card';" class="w-full h-auto object-cover" />
-            </button>
+          <div class="lg:col-span-5 relative h-full min-h-[280px] sm:min-h-[360px] bg-black overflow-hidden">
+            <img src="images/lux-studios-india-complete-assets/portfolio/raaja-actor-banner.png" alt="Raja Ojha" onerror="this.onerror=null;this.src='https://placehold.co/640x640/141414/D4AF37?text=RAJA+OJHA';" class="w-full h-full object-cover object-top" />
+            <div class="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-obsidian to-transparent"></div>
           </div>
         </div>
 
-        <!-- Filmography Timeline -->
-        <div class="bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5">
-          <h2 class="font-display text-xl font-bold text-gold uppercase tracking-wider">Filmography &amp; Stage Timeline (2019–2027)</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
-            <div class="bg-obsidian border border-gold/30 rounded-2xl p-4 space-y-1">
-              <span class="font-bold text-gold">2025–2027</span>
-              <p class="font-semibold text-offwhite">Shava aur Shiva</p>
-              <p class="text-offwhite/60">Lord Shiva • Live 1-Hr Stage Production</p>
+        <!-- Key Performances & Screen Credits (4-Card Grid) -->
+        <div class="space-y-4">
+          <h2 class="font-display text-xl font-bold text-gold uppercase tracking-wider">Key Performances &amp; Screen Credits</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Shava aur Shiva', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Role: Lord Shiva • NTG Live Stage')">
+              <div class="aspect-video bg-black overflow-hidden">
+                <img src="images/lux-studios-india-complete-assets/posters/shava-aur-shiva-landscape.png" alt="Shava aur Shiva" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Shava+aur+Shiva';" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 space-y-1">
+                <h3 class="font-bold text-sm text-offwhite">SHAVA AUR SHIVA</h3>
+                <p class="text-xs text-offwhite/60">Role: Lord Shiva / Tandava Lead • Live Stage</p>
+                <span class="text-[11px] font-bold text-gold inline-flex items-center gap-1"><i data-lucide="play" class="w-3 h-3 fill-current"></i> Watch Performance</span>
+              </div>
             </div>
-            <div class="bg-obsidian border border-white/10 rounded-2xl p-4 space-y-1">
-              <span class="font-bold text-gold">2024</span>
-              <p class="font-semibold text-offwhite">Meri Jaan, Raasleela, Kajra Ke Dhaaar, Maal Ba Maal Ba</p>
-              <p class="text-offwhite/60">Lead Actor &amp; Director • Music Videos</p>
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Meri Jaan', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Lead Actor • Romantic Music Video')">
+              <div class="aspect-video bg-black overflow-hidden">
+                <img src="images/lux-studios-india-complete-assets/posters/meri-jaan-vertical.png" alt="Meri Jaan" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Meri+Jaan';" class="w-full h-full object-cover object-top" />
+              </div>
+              <div class="p-4 space-y-1">
+                <h3 class="font-bold text-sm text-offwhite">MERI JAAN</h3>
+                <p class="text-xs text-offwhite/60">Role: Lead Actor • Romantic Music Video</p>
+                <span class="text-[11px] font-bold text-gold inline-flex items-center gap-1"><i data-lucide="play" class="w-3 h-3 fill-current"></i> Watch Video</span>
+              </div>
             </div>
-            <div class="bg-obsidian border border-white/10 rounded-2xl p-4 space-y-1">
-              <span class="font-bold text-gold">2021</span>
-              <p class="font-semibold text-offwhite">Maya</p>
-              <p class="text-offwhite/60">Lead Role (Raghav) • Short Film</p>
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('MAYA', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Role: Raghav • Award-Winning Short Film')">
+              <div class="aspect-video bg-black overflow-hidden">
+                <img src="images/lux-studios-india-complete-assets/portfolio/filmography-maya.png" alt="MAYA" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=MAYA';" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 space-y-1">
+                <h3 class="font-bold text-sm text-offwhite">MAYA</h3>
+                <p class="text-xs text-offwhite/60">Role: Raghav • Award-Winning Short Film 2021</p>
+                <span class="text-[11px] font-bold text-gold inline-flex items-center gap-1"><i data-lucide="play" class="w-3 h-3 fill-current"></i> Watch Film</span>
+              </div>
             </div>
-            <div class="bg-obsidian border border-white/10 rounded-2xl p-4 space-y-1">
-              <span class="font-bold text-gold">2020</span>
-              <p class="font-semibold text-offwhite">The Park Bench &amp; Trahimaam</p>
-              <p class="text-offwhite/60">Lead • Short Film &amp; Shiv Bhajan</p>
-            </div>
-            <div class="bg-obsidian border border-white/10 rounded-2xl p-4 space-y-1">
-              <span class="font-bold text-gold">2019</span>
-              <p class="font-semibold text-offwhite">What's In The Name</p>
-              <p class="text-offwhite/60">Lift-Off Global Network • Short Film</p>
+            <div class="poster-card bg-charcoal border border-white/10 rounded-2xl overflow-hidden cursor-pointer" onclick="openVideoModal('Raasleela', 'https://www.youtube.com/embed/Pl48RIbQpF4', 'Lead Actor • Visual Music Video')">
+              <div class="aspect-video bg-black overflow-hidden">
+                <img src="images/lux-studios-india-complete-assets/posters/raasleela-landscape.png" alt="Raasleela" onerror="this.onerror=null;this.src='https://placehold.co/640x360/141414/D4AF37?text=Raasleela';" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 space-y-1">
+                <h3 class="font-bold text-sm text-offwhite">RAASLEELA</h3>
+                <p class="text-xs text-offwhite/60">Role: Lead Actor • Visual Music Video</p>
+                <span class="text-[11px] font-bold text-gold inline-flex items-center gap-1"><i data-lucide="play" class="w-3 h-3 fill-current"></i> Watch Video</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Framed Page 7 Mockup Showcase -->
-        <div class="mockup-showcase rounded-3xl p-4 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Mockup • Page 07 / 07</span>
-              <h2 class="font-display text-sm sm:text-base font-bold text-offwhite">Actor Profile: RAJA OJHA Visual Layout</h2>
+        <!-- Filmography Timeline & Actor Bio Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-8 bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5">
+            <h2 class="font-display text-xl font-bold text-gold uppercase tracking-wider">Filmography Timeline (2019–2027)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+              <div class="bg-obsidian border border-gold/35 rounded-2xl p-4 space-y-1">
+                <span class="font-bold text-gold">2025–2027</span>
+                <p class="font-semibold text-offwhite">Shava aur Shiva</p>
+                <p class="text-offwhite/60">Lord Shiva • Live 1-Hr Stage Production</p>
+              </div>
+              <div class="bg-obsidian border border-white/10 rounded-2xl p-4 space-y-1">
+                <span class="font-bold text-gold">2024</span>
+                <p class="font-semibold text-offwhite">Meri Jaan, Raasleela, Kajra Ke Dhaaar, Maal Ba Maal Ba</p>
+                <p class="text-offwhite/60">Lead Actor &amp; Director • Music Videos</p>
+              </div>
+              <div class="bg-obsidian border border-white/10 rounded-2xl p-4 space-y-1">
+                <span class="font-bold text-gold">2021</span>
+                <p class="font-semibold text-offwhite">Maya</p>
+                <p class="text-offwhite/60">Raghav • Drama Thriller Short Film</p>
+              </div>
+              <div class="bg-obsidian border border-white/10 rounded-2xl p-4 space-y-1">
+                <span class="font-bold text-gold">2020</span>
+                <p class="font-semibold text-offwhite">The Park Bench</p>
+                <p class="text-offwhite/60">Lead • Six Sigma Films</p>
+              </div>
+              <div class="bg-obsidian border border-white/10 rounded-2xl p-4 space-y-1">
+                <span class="font-bold text-gold">2020</span>
+                <p class="font-semibold text-offwhite">Trahimaam</p>
+                <p class="text-offwhite/60">Devotional Shiv Bhajan Video</p>
+              </div>
+              <div class="bg-obsidian border border-white/10 rounded-2xl p-4 space-y-1">
+                <span class="font-bold text-gold">2019</span>
+                <p class="font-semibold text-offwhite">What's In The Name</p>
+                <p class="text-offwhite/60">Short Film • Lift-Off Global Network</p>
+              </div>
             </div>
-            <span class="text-[11px] text-offwhite/60 inline-flex items-center gap-1"><i data-lucide="zoom-in" class="w-3.5 h-3.5 text-gold"></i> Click to zoom</span>
           </div>
-          <button type="button" onclick="openImageLightbox('images/lux-studios-india-complete-assets/mockups/page-7-raja-ojha.png', '07 — Actor Profile: RAJA OJHA Visual Mockup (LUX Studios India)')" class="block w-full aspect-[16/10] rounded-2xl overflow-hidden bg-black border border-white/10 group cursor-zoom-in">
-            <img src="images/lux-studios-india-complete-assets/mockups/page-7-raja-ojha.png" alt="Actor Profile Raja Ojha Visual Mockup" onerror="this.onerror=null;this.src='https://placehold.co/1280x720/141414/D4AF37?text=07+Raja+Ojha+Profile+Mockup';" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
-          </button>
+          <div class="lg:col-span-4 bg-charcoal border border-white/10 rounded-3xl p-4 flex items-center justify-center">
+            <img src="images/lux-studios-india-complete-assets/portfolio/actor-bio-card.png" alt="Raja Ojha Bio Card" onerror="this.onerror=null;this.src='https://placehold.co/480x360/141414/D4AF37?text=Raja+Ojha+Bio';" class="w-full h-auto rounded-2xl object-cover border border-white/10" />
+          </div>
+        </div>
+
+        <!-- Casting & Booking Inquiries CTA Bar -->
+        <div class="bg-gradient-to-r from-charcoal via-obsidian to-charcoal border border-gold/40 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-1 text-center md:text-left">
+            <h2 class="font-display text-xl font-bold text-offwhite">CASTING &amp; BOOKING INQUIRIES</h2>
+            <p class="text-xs sm:text-sm text-offwhite/70">Available for Feature Films, Web Series, Commercials, Live Theatre, Anchoring &amp; Voice-Over Projects.</p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="tel:+919619433108" class="btn-gold px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4"></i> Book Raja Ojha (+91-9619433108)
+            </a>
+            <a href="mailto:luxstudiosindia@gmail.com" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-offwhite text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition">
+              <i data-lucide="mail" class="w-4 h-4 text-gold"></i> luxstudiosindia@gmail.com
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1063,7 +1176,7 @@
   <!-- ========================================================= -->
   <footer class="border-t border-gold/20 bg-charcoal/80 py-8 px-4 sm:px-6 lg:px-8 text-center text-xs text-offwhite/60 space-y-2">
     <p class="font-display tracking-widest text-gold font-bold">LUX STUDIOS INDIA • NATARAJA THEATRE GROUP • BACCHA BEATS TV</p>
-    <p>© 2026 LUX Studios India. All Rights Reserved. Representing <span class="text-gold-light font-semibold">RAJA OJHA</span> • Mumbai, Maharashtra, India.</p>
+    <p>© 2026 LUX Studios India. All Rights Reserved. Representing <span class="text-gold-light font-semibold">Raja Ojha</span> • Mumbai, India.</p>
   </footer>
 
   <!-- ========================================================= -->
@@ -1091,46 +1204,52 @@
     </div>
   </div>
 
-  <!-- Ticket Booking Modal -->
+  <!-- Ticket Booking Modal with Live Total Calculation -->
   <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/88 backdrop-blur-md p-4" onclick="closeBookingModal(event)">
     <div class="w-full max-w-md bg-charcoal border border-gold/50 rounded-3xl p-6 space-y-5 shadow-2xl" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-widest text-gold">NTG Box Office</span>
-          <h3 id="booking-show" class="font-display text-lg font-bold text-offwhite">Book Tickets</h3>
+          <h3 class="font-display text-lg font-bold text-offwhite">Book Live Theatre Tickets</h3>
         </div>
         <button type="button" onclick="closeBookingModal()" class="p-2 rounded-lg hover:bg-white/10 text-offwhite hover:text-gold transition" aria-label="Close Booking">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form onsubmit="handleBookingSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-offwhite/60 mb-1">Select Play</label>
+          <select id="booking-play" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-xs text-offwhite outline-none">
+            <option value="Shava aur Shiva">Shava aur Shiva (Feb 2027 Run)</option>
+            <option value="Kaliyuga">Kaliyuga</option>
+            <option value="Raai Ka Raavan">Raai Ka Raavan</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-offwhite/60 mb-1">Show Date</label>
+            <input type="date" required value="2027-02-14" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-xs text-offwhite outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-offwhite/60 mb-1">Quantity</label>
+            <input id="booking-qty" type="number" min="1" max="20" value="2" required oninput="updateBookingTotal()" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-xs text-offwhite outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-offwhite/60 mb-1">Seating Tier</label>
+          <select id="booking-tier" onchange="updateBookingTotal()" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-xs text-offwhite outline-none">
+            <option value="500">Standard Seating (₹500 / seat)</option>
+            <option value="1200">VIP Front Row (₹1,200 / seat)</option>
+          </select>
+        </div>
         <input type="text" required placeholder="Your Full Name" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none" />
         <input type="tel" required placeholder="Phone / WhatsApp Number" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-offwhite outline-none" />
-        <div class="grid grid-cols-2 gap-3">
-          <select class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-xs text-offwhite outline-none">
-            <option>Standard Seating</option>
-            <option>VIP Front Row</option>
-            <option>Student / Group</option>
-          </select>
-          <input type="number" min="1" max="20" value="2" required class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-xs text-offwhite outline-none" />
+        <div class="bg-obsidian border border-gold/30 rounded-xl px-4 py-3 flex items-center justify-between text-xs">
+          <span class="text-offwhite/70 font-semibold">Estimated Total</span>
+          <span id="booking-total" class="font-display font-bold text-base text-gold">₹1,000</span>
         </div>
         <button type="submit" class="btn-gold w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider">Confirm Seat Request</button>
       </form>
-    </div>
-  </div>
-
-  <!-- Fullscreen Image / Mockup Lightbox Modal -->
-  <div id="image-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/94 backdrop-blur-md p-3 sm:p-6" onclick="closeImageLightbox(event)">
-    <div class="w-full max-w-6xl bg-charcoal border border-gold/50 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 shrink-0">
-        <h3 id="lightbox-caption" class="font-display font-bold text-sm sm:text-base text-gold truncate pr-4"></h3>
-        <button type="button" onclick="closeImageLightbox()" class="p-2 rounded-lg hover:bg-white/10 text-offwhite hover:text-gold transition" aria-label="Close Lightbox">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="flex-1 min-h-0 bg-black flex items-center justify-center p-2 sm:p-4 overflow-auto">
-        <img id="lightbox-img" src="" alt="Full-size Preview" class="max-w-full max-h-[78vh] w-auto h-auto rounded-lg object-contain" />
-      </div>
     </div>
   </div>
 
@@ -1138,7 +1257,7 @@
   <!-- APPLICATION LOGIC                                         -->
   <!-- ========================================================= -->
   <script>
-    // Navigation between 7 views
+    // Single-page view navigation
     function navigateTo(viewId) {
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
       const target = document.getElementById('view-' + viewId);
@@ -1160,6 +1279,12 @@
       if (m) m.classList.toggle('hidden');
     }
 
+    // Horizontal carousel arrow scrolling
+    function scrollCarousel(id, amount) {
+      const el = document.getElementById(id);
+      if (el) el.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
     // Toast notification helper
     let toastTimer;
     function showToast(msg) {
@@ -1170,7 +1295,18 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         t.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
-      }, 3200);
+      }, 3400);
+    }
+
+    // Copy UPI ID using execCommand fallback
+    function copyUpiId() {
+      const el = document.createElement('textarea');
+      el.value = 'luxstudiosindia@paytm';
+      document.body.appendChild(el);
+      el.select();
+      try { document.execCommand('copy'); } catch {}
+      document.body.removeChild(el);
+      showToast('UPI ID copied: luxstudiosindia@paytm');
     }
 
     // Production Filter
@@ -1192,7 +1328,7 @@
       });
     }
 
-    // Video Modal
+    // Video Lightbox Modal
     function openVideoModal(title, embedUrl, meta) {
       document.getElementById('vmodal-title').textContent = title;
       document.getElementById('vmodal-meta').textContent = meta || '';
@@ -1210,9 +1346,11 @@
       m.classList.remove('flex');
     }
 
-    // Booking Modal
-    function openBookingModal(showTitle) {
-      document.getElementById('booking-show').textContent = showTitle || 'Book Tickets';
+    // Ticket Booking Modal & Live Total Calculation
+    function openBookingModal(playName) {
+      const select = document.getElementById('booking-play');
+      if (select && playName) select.value = playName;
+      updateBookingTotal();
       const m = document.getElementById('booking-modal');
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -1224,31 +1362,23 @@
       m.classList.add('hidden');
       m.classList.remove('flex');
     }
+    function updateBookingTotal() {
+      const qty = Math.max(1, parseInt(document.getElementById('booking-qty')?.value || '1', 10));
+      const price = parseInt(document.getElementById('booking-tier')?.value || '500', 10);
+      const total = qty * price;
+      const totalEl = document.getElementById('booking-total');
+      if (totalEl) totalEl.textContent = '₹' + total.toLocaleString('en-IN');
+    }
     function handleBookingSubmit(e) {
       e.preventDefault();
+      const play = document.getElementById('booking-play').value;
       e.target.reset();
+      updateBookingTotal();
       closeBookingModal();
-      showToast('Ticket request received! Our NTG box office will confirm shortly.');
+      showToast('Seat request confirmed for "' + play + '"! Our NTG box office will reach out shortly.');
     }
 
-    // Image / Mockup Lightbox Modal
-    function openImageLightbox(src, caption) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = caption || 'LUX Studios India';
-      const lb = document.getElementById('image-lightbox');
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-      lucide.createIcons();
-    }
-    function closeImageLightbox(e) {
-      if (e && e.target !== e.currentTarget) return;
-      document.getElementById('lightbox-img').src = '';
-      const lb = document.getElementById('image-lightbox');
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
-    }
-
-    // Forms
+    // Newsletter & Contact Forms
     function handleNewsletterSubmit(e) {
       e.preventDefault();
       e.target.reset();
@@ -1257,15 +1387,25 @@
     function handleContactSubmit(e) {
       e.preventDefault();
       e.target.reset();
-      showToast('Inquiry sent! We typically respond within 24–48 hours.');
+      showToast('Message sent! We typically respond within 24–48 hours.');
+    }
+
+    // Social Feed Interactive Likes
+    function toggleFeedLike(btn, base) {
+      const span = btn.querySelector('span');
+      const liked = btn.dataset.liked === 'true';
+      btn.dataset.liked = liked ? 'false' : 'true';
+      btn.classList.toggle('text-gold', !liked);
+      span.textContent = (liked ? base : base + 1).toLocaleString('en-IN');
     }
 
     // Community Comments (localStorage persisted)
-    const STORAGE_KEY = 'lux_studios_comments_v1';
+    const STORAGE_KEY = 'lux_studios_comments_v2';
     const defaultComments = [
-      { id: 1, name: 'Amit Sharma', text: 'Saw Shava aur Shiva last month — RAJA OJHA’s live Tandava was unforgettable!', likes: 42, time: '1 hour ago' },
-      { id: 2, name: 'Preeti Verma', text: 'My kids watch बंदर मामा का ऑटो on Baccha Beats TV on loop every day!', likes: 28, time: '4 hours ago' },
-      { id: 3, name: 'Rohan Deshmukh', text: 'Meri Jaan has such a catchy melody and crisp cinematography.', likes: 35, time: '1 day ago' }
+      { id: 1, name: 'Amit Sharma', text: 'Saw Shava aur Shiva last month — Raja Ojha’s live Tandava performance was absolutely mesmerizing! Looking forward to February 2027!', likes: 42, time: '1 hour ago' },
+      { id: 2, name: 'Preeti Verma', text: 'My kids love बंदर मामा का ऑटो on Baccha Beats TV! Watch it on loop every day. Great work by the team.', likes: 28, time: '4 hours ago' },
+      { id: 3, name: 'Rohan Deshmukh', text: 'Meri Jaan has such a catchy melody and crisp cinematography. Proud of LUX Studios India!', likes: 35, time: '1 day ago' },
+      { id: 4, name: 'Kiran Nair', text: 'Is there an upcoming workshop or audition for Nataraja Theatre Group in Mumbai? Would love to join.', likes: 19, time: '2 days ago' }
     ];
 
     function loadComments() {
@@ -1276,13 +1416,9 @@
         return defaultComments;
       }
     }
-
     function saveComments(list) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
     }
-
     function renderComments() {
       const list = loadComments();
       const container = document.getElementById('comments-list');
@@ -1304,7 +1440,6 @@
       `).join('');
       lucide.createIcons();
     }
-
     function handleCommentSubmit(e) {
       e.preventDefault();
       const nameEl = document.getElementById('c-name');
@@ -1321,7 +1456,6 @@
       renderComments();
       showToast('Comment posted to the community board!');
     }
-
     function likeComment(id) {
       const list = loadComments().map(c => c.id === id ? { ...c, likes: c.likes + 1 } : c);
       saveComments(list);
@@ -1333,13 +1467,13 @@
       if (e.key === 'Escape') {
         closeVideoModal();
         closeBookingModal();
-        closeImageLightbox();
       }
     });
 
     // Initialize on load
     document.addEventListener('DOMContentLoaded', () => {
       renderComments();
+      updateBookingTotal();
       lucide.createIcons();
     });
   </script>
