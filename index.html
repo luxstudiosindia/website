@@ -58,23 +58,31 @@
       }
 
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+        const formData = new FormData();
+        formData.append('_subject', `LUX Studios India — ${inquiryType} from ${name}`);
+        formData.append('_captcha', 'false');
+        formData.append('Name', name);
+        formData.append('Email', email);
+        formData.append('Phone', phone);
+        formData.append('Inquiry Type', inquiryType);
+        formData.append('Message', message);
+
         const response = await fetch('https://formsubmit.co/ajax/luxstudiosindia@gmail.com', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: `LUX Studios India — ${inquiryType} from ${name}`,
-            Name: name,
-            Email: email,
-            Phone: phone,
-            'Inquiry Type': inquiryType,
-            Message: message
-          })
+          headers: { 'Accept': 'application/json' },
+          body: formData,
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
+
         if (!response.ok) throw new Error('Network response was not ok');
         form.reset();
-        showToast('Message sent directly to luxstudiosindia@gmail.com!');
+        showToast('Message sent! If this is your first test, check Gmail to activate FormSubmit.');
       } catch (err) {
-        showToast('Could not send right now. Please email luxstudiosindia@gmail.com directly.');
+        showToast('Request timed out or blocked. Please email luxstudiosindia@gmail.com directly.');
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -118,42 +126,34 @@
       }
 
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+        const formData = new FormData();
+        formData.append('_subject', 'LUX Studios India — Portfolio PDF Request');
+        formData.append('_captcha', 'false');
+        formData.append('Visitor Email', email);
+        formData.append('Request', `Please send the official Portfolio PDF to ${email}`);
+
         const response = await fetch('https://formsubmit.co/ajax/luxstudiosindia@gmail.com', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: 'LUX Studios India — Portfolio PDF Request',
-            'Visitor Email': email,
-            Request: `Please send the official Portfolio PDF to ${email}`
-          })
+          headers: { 'Accept': 'application/json' },
+          body: formData,
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
+
         if (!response.ok) throw new Error('Network response was not ok');
         form.reset();
         closePortfolioModal();
         showToast(`Portfolio PDF request sent for ${email}!`);
       } catch (err) {
-        showToast('Could not send request. Please email luxstudiosindia@gmail.com directly.');
+        showToast('Request timed out or blocked. Please email luxstudiosindia@gmail.com directly.');
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = originalHTML;
         }
-      }
-    }
-
-    function handlePosterAssetError(img, fileName, title, fallbackFile) {
-      if (!img.dataset.rawTried) {
-        img.dataset.rawTried = '1';
-        img.src = GITHUB_RAW_POSTER_BASE + fileName;
-      } else if (fallbackFile && !img.dataset.altTried) {
-        img.dataset.altTried = '1';
-        img.src = GITHUB_POSTER_BASE + fallbackFile;
-      } else if (fallbackFile && !img.dataset.altRawTried) {
-        img.dataset.altRawTried = '1';
-        img.src = GITHUB_RAW_POSTER_BASE + fallbackFile;
-      } else {
-        img.onerror = null;
-        img.src = `https://placehold.co/640x360/141414/D4AF37?text=${encodeURIComponent(title || 'LUX Studios India')}`;
       }
     }
   </script>
