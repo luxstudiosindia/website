@@ -199,13 +199,19 @@
     <!-- VIEW 1: HOME                                          -->
     <!-- ===================================================== -->
     <section id="view-home" class="view-section active">
-      <!-- Full-Bleed Cinematic Hero Banner -->
-      <div class="relative w-full min-h-[72vh] sm:min-h-[80vh] flex items-end overflow-hidden bg-obsidian">
+      <!-- Full-Bleed Cinematic Hero Banner (Clickable Poster → Video Modal) -->
+      <div
+        role="button"
+        tabindex="0"
+        onclick="openVideoModal('Pl48RIbQpF4', 'Shava aur Shiva — Live Showreel', 'https://youtu.be/Pl48RIbQpF4?si=eRmognhh1m-KoU7P', 'Nataraja Theatre Group • Live Stage Production • Starring Raja Ojha')"
+        onkeydown="if(event.key==='Enter'||event.key===' ') openVideoModal('Pl48RIbQpF4', 'Shava aur Shiva — Live Showreel', 'https://youtu.be/Pl48RIbQpF4?si=eRmognhh1m-KoU7P', 'Nataraja Theatre Group • Live Stage Production • Starring Raja Ojha')"
+        class="relative w-full min-h-[72vh] sm:min-h-[80vh] flex items-end overflow-hidden bg-obsidian cursor-pointer group"
+      >
         <img
-          src="https://img.youtube.com/vi/Pl48RIbQpF4/maxresdefault.jpg"
-          alt="Shava aur Shiva — Nataraja Theatre Group"
-          onerror="handleYtThumbError(this, 'Pl48RIbQpF4')"
-          class="absolute inset-0 w-full h-full object-cover object-center opacity-75"
+          src="images/lux-studios-india-complete-assets/posters/shava-aur-shiva-landscape.png"
+          alt="Shava aur Shiva — LUX Studios India Home Poster"
+          onerror="if(!this.dataset.rawTried){this.dataset.rawTried='1';this.src='https://raw.githubusercontent.com/luxstudiosindia/website/main/images/lux-studios-india-complete-assets/posters/shava-aur-shiva-landscape.png';}else{handleYtThumbError(this, 'Pl48RIbQpF4');}"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-85 group-hover:scale-105 transition-transform duration-700"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-obsidian/30"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/70 to-transparent"></div>
@@ -232,14 +238,14 @@
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
-                onclick="openVideoModal('Pl48RIbQpF4', 'Shava aur Shiva — Live Showreel', 'https://youtu.be/Pl48RIbQpF4?si=eRmognhh1m-KoU7P', 'Nataraja Theatre Group • Live Stage Production • Starring Raja Ojha')"
+                onclick="event.stopPropagation(); openVideoModal('Pl48RIbQpF4', 'Shava aur Shiva — Live Showreel', 'https://youtu.be/Pl48RIbQpF4?si=eRmognhh1m-KoU7P', 'Nataraja Theatre Group • Live Stage Production • Starring Raja Ojha')"
                 class="btn-gold inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider shadow-xl"
               >
                 <i data-lucide="play" class="w-4 h-4 fill-current"></i> Watch Now
               </button>
               <button
                 type="button"
-                onclick="navigateTo('ntg')"
+                onclick="event.stopPropagation(); navigateTo('ntg')"
                 class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-offwhite font-semibold text-sm uppercase tracking-wider backdrop-blur-sm transition"
               >
                 <i data-lucide="plus" class="w-4 h-4"></i> More Info
@@ -562,11 +568,16 @@
 
         <!-- 3 Major Productions -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Play 1: Shava aur Shiva -->
+          <!-- Play 1: Shava aur Shiva (Vertical Poster on NTG Page) -->
           <div class="poster-card bg-charcoal border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
             <div>
-              <div class="aspect-video bg-black overflow-hidden">
-                <img src="https://img.youtube.com/vi/Pl48RIbQpF4/maxresdefault.jpg" alt="Shava aur Shiva" onerror="handleYtThumbError(this, 'Pl48RIbQpF4')" class="w-full h-full object-cover" />
+              <div class="aspect-[9/16] max-h-[420px] mx-auto bg-black overflow-hidden">
+                <img
+                  src="images/lux-studios-india-complete-assets/posters/shava-aur-shiva-vertical.png"
+                  alt="Shava aur Shiva"
+                  onerror="handlePosterAssetError(this, 'shava-aur-shiva-vertical.png', 'Shava aur Shiva', 'Gemini_Generated_Image_7wywvk7wywvk7wyw.png')"
+                  class="w-full h-full object-contain bg-black"
+                />
               </div>
               <div class="p-6 space-y-2">
                 <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Live Stage Production • 1-Hour Format</span>
@@ -1114,11 +1125,11 @@
         { id: 'PypNYeoEKRM', title: "What's In the Name - A Father and a Daughter's Story", url: 'https://www.youtube.com/watch?v=PypNYeoEKRM', meta: 'Short Film • By Raja Ojha', category: 'Short Film' }
       ],
       music: [
-        // Music Videos Without YouTube Links (GitHub Asset Posters)
+        // Music Videos Without YouTube Links (GitHub Asset Posters — Raasleela moved to the right)
         { assetFile: 'meri-jaan-vertical.png', fallbackFile: 'meri-jaan.png', title: 'MERI JAAN', meta: 'Romantic Single • Starring Raja Ojha', category: 'Music Poster' },
+        { assetFile: 'kajra-ke-dhaaar-vertical.png', fallbackFile: 'kajra-ke-dhaaar-landscape.png', title: 'KAJRA KE DHAAAR', meta: 'Dance Track • Starring Raja Ojha', category: 'Music Poster' },
+        { assetFile: 'maal-ba-maal-ba-vertical.png', fallbackFile: 'maal-ba-maal-ba-landscape.png', title: 'MAAL BA MAAL BA', meta: 'Featured Single • Starring Raja Ojha', category: 'Music Poster' },
         { assetFile: 'raasleela-landscape.png', fallbackFile: 'raasleela.png', title: 'RAASLEELA', meta: 'Visual Single • Starring Raja Ojha', category: 'Music Poster' },
-        { assetFile: 'kajra-ke-dhaaar-landscape.png', fallbackFile: 'kajra-ke-dhaaar.png', title: 'KAJRA KE DHAAAR', meta: 'Dance Track • Starring Raja Ojha', category: 'Music Poster' },
-        { assetFile: 'maal-ba-maal-ba-landscape.png', fallbackFile: 'maal-ba-maal-ba.png', title: 'MAAL BA MAAL BA', meta: 'Featured Single • Starring Raja Ojha', category: 'Music Poster' },
         // Verified YouTube Music Videos
         { id: 'eD17qY8mw1Q', title: 'Dekhi Ke Jija Bari Lagat Hamke Dar Ba (Superhit New Holi Song)', url: 'https://youtu.be/eD17qY8mw1Q?si=9mm6WEEXB67AW5zu', meta: 'Holi Special • Music Video', category: 'Music Video' },
         { id: 'AdGnby3BYcI', title: 'TRAHIMAAM', url: 'https://www.youtube.com/watch?v=AdGnby3BYcI', meta: 'Shiv Bhajan Devotional • Raja Ojha', category: 'Music Video' },
