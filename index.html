@@ -1,34 +1,143 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUX Studios India | Film Production, NTG Theatre &amp; Talent</title>
-  <meta name="description" content="Official website of LUX Studios India — Media Production, Nataraja Theatre Group (NTG), Baccha Beats TV, Raja Toons Studio, Raja Superstar, and Actor Raja Ojha." />
-
-  <!-- Tailwind CSS -->
+  <title>LUX Studios India — Film Production, NTG Theatre &amp; Talent</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Cinzel & Inter -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
-    // Early globals so inline onerror handlers never throw ReferenceError
     const GITHUB_POSTER_BASE = 'images/lux-studios-india-complete-assets/posters/';
     const GITHUB_RAW_POSTER_BASE = 'https://raw.githubusercontent.com/luxstudiosindia/website/main/images/lux-studios-india-complete-assets/posters/';
 
     function handleYtThumbError(img, videoId) {
-      if (!img.dataset.fallbackTried) {
-        img.dataset.fallbackTried = '1';
+      if (!img.dataset.hqTried) {
+        img.dataset.hqTried = '1';
         img.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
       } else {
         img.onerror = null;
-        img.src = 'https://placehold.co/640x360/141414/D4AF37?text=Video+Thumbnail';
+        img.src = `https://placehold.co/640x360/141414/D4AF37?text=${encodeURIComponent(img.alt || 'LUX Studios India')}`;
+      }
+    }
+
+    function handlePosterAssetError(img, fileName, title, fallbackFile) {
+      if (!img.dataset.rawTried) {
+        img.dataset.rawTried = '1';
+        img.src = GITHUB_RAW_POSTER_BASE + fileName;
+      } else if (fallbackFile && !img.dataset.altTried) {
+        img.dataset.altTried = '1';
+        img.src = GITHUB_POSTER_BASE + fallbackFile;
+      } else if (fallbackFile && !img.dataset.altRawTried) {
+        img.dataset.altRawTried = '1';
+        img.src = GITHUB_RAW_POSTER_BASE + fallbackFile;
+      } else {
+        img.onerror = null;
+        img.src = `https://placehold.co/640x360/141414/D4AF37?text=${encodeURIComponent(title || 'LUX Studios India')}`;
+      }
+    }
+
+    async function handleContactSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn ? submitBtn.textContent : 'Send Message';
+
+      const name = document.getElementById('contact-name')?.value.trim() || '';
+      const email = document.getElementById('contact-email')?.value.trim() || '';
+      const phone = document.getElementById('contact-phone')?.value.trim() || 'Not provided';
+      const inquiryType = document.getElementById('contact-subject')?.value || 'General Inquiry';
+      const message = document.getElementById('contact-message')?.value.trim() || '';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/luxstudiosindia@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: `LUX Studios India — ${inquiryType} from ${name}`,
+            Name: name,
+            Email: email,
+            Phone: phone,
+            'Inquiry Type': inquiryType,
+            Message: message
+          })
+        });
+        if (!response.ok) throw new Error('Network response was not ok');
+        form.reset();
+        showToast('Message sent directly to luxstudiosindia@gmail.com!');
+      } catch (err) {
+        showToast('Could not send right now. Please email luxstudiosindia@gmail.com directly.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+    }
+
+    // Portfolio PDF Email Modal Logic
+    function openPortfolioModal() {
+      const m = document.getElementById('portfolio-modal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+      setTimeout(() => document.getElementById('portfolio-email')?.focus(), 100);
+      lucide.createIcons();
+    }
+
+    function closePortfolioModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const m = document.getElementById('portfolio-modal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    async function handlePortfolioSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalHTML = submitBtn ? submitBtn.innerHTML : 'Send to Email';
+      const emailInput = document.getElementById('portfolio-email');
+      const email = emailInput ? emailInput.value.trim() : '';
+      if (!email) return;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/luxstudiosindia@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'LUX Studios India — Portfolio PDF Request',
+            'Visitor Email': email,
+            Request: `Please send the official Portfolio PDF to ${email}`
+          })
+        });
+        if (!response.ok) throw new Error('Network response was not ok');
+        form.reset();
+        closePortfolioModal();
+        showToast(`Portfolio PDF request sent for ${email}!`);
+      } catch (err) {
+        showToast('Could not send request. Please email luxstudiosindia@gmail.com directly.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHTML;
+        }
       }
     }
 
@@ -1499,60 +1608,6 @@
       e.preventDefault();
       e.target.reset();
       showToast('Welcome to the LUX Studios India community!');
-    }
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('contact-name')?.value.trim() || '';
-      const email = document.getElementById('contact-email')?.value.trim() || '';
-      const phone = document.getElementById('contact-phone')?.value.trim() || 'Not provided';
-      const inquiryType = document.getElementById('contact-subject')?.value || 'General Inquiry';
-      const message = document.getElementById('contact-message')?.value.trim() || '';
-
-      const subject = encodeURIComponent(`LUX Studios India — ${inquiryType} from ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nInquiry Type: ${inquiryType}\n\nMessage:\n${message}`
-      );
-      window.location.href = `mailto:luxstudiosindia@gmail.com?subject=${subject}&body=${body}`;
-
-      e.target.reset();
-      showToast('Opening your email client to send message to luxstudiosindia@gmail.com!');
-    }
-
-    // Portfolio PDF Email Modal Logic
-    function openPortfolioModal() {
-      const m = document.getElementById('portfolio-modal');
-      if (m) {
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-      }
-      setTimeout(() => document.getElementById('portfolio-email')?.focus(), 100);
-      lucide.createIcons();
-    }
-
-    function closePortfolioModal(e) {
-      if (e && e.target !== e.currentTarget) return;
-      const m = document.getElementById('portfolio-modal');
-      if (m) {
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      }
-    }
-
-    function handlePortfolioSubmit(e) {
-      e.preventDefault();
-      const emailInput = document.getElementById('portfolio-email');
-      const email = emailInput ? emailInput.value.trim() : '';
-      if (!email) return;
-
-      const subject = encodeURIComponent('LUX Studios India — Portfolio PDF Request');
-      const body = encodeURIComponent(
-        `Hello LUX Studios India,\n\nPlease send the official Portfolio PDF to: ${email}\n\nThank you!`
-      );
-      window.location.href = `mailto:luxstudiosindia@gmail.com?subject=${subject}&body=${body}`;
-
-      e.target.reset();
-      closePortfolioModal();
-      showToast(`Portfolio PDF request prepared for ${email}!`);
     }
 
     const STORAGE_KEY = 'lux_studios_comments_v3';
