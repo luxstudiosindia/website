@@ -918,8 +918,8 @@
     <section id="view-raja-ojha" class="view-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
         <!-- High-Contrast Actor Spotlight Hero -->
-        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-charcoal via-obsidian to-charcoal border border-gold/40 grid grid-cols-1 lg:grid-cols-12 items-center">
-          <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-5 relative z-10">
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-charcoal via-obsidian to-charcoal border border-gold/40 flex flex-col">
+          <div class="p-6 sm:p-10 lg:p-12 space-y-5 relative z-10">
             <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">Actor Profile • LUX Studios India</span>
             <h1 class="font-display text-4xl sm:text-6xl font-extrabold text-offwhite">RAJA <span class="text-gold">OJHA</span></h1>
             <p class="text-sm sm:text-base text-gold-light font-semibold">Screen Name: Raja Ojha • Lead Actor • Theatre Performer • Voice Artist • Director</p>
@@ -932,7 +932,7 @@
                 <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold"></i> Mumbai, India
               </span>
             </div>
-            <p class="text-sm text-offwhite/80 leading-relaxed max-w-xl">
+            <p class="text-sm text-offwhite/80 leading-relaxed max-w-2xl">
               Born in Jamshedpur, trained at Zee Institute of Media and Arts (ZIMA), Mumbai. Over 10 years on stage and screen, specializing in intense physical theatre (<em>Shava aur Shiva</em>), devotional and commercial music videos, and independent cinema.
             </p>
             <div class="flex flex-wrap gap-3 pt-1">
@@ -965,12 +965,13 @@
               </a>
             </div>
           </div>
-          <div class="lg:col-span-5 h-full min-h-[300px] sm:min-h-[380px] bg-black overflow-hidden">
+          <!-- Full-Width Banner Positioned Below Text -->
+          <div class="w-full bg-black border-t border-gold/20 overflow-hidden flex items-center justify-center">
             <img
               src="images/lux-studios-india-complete-assets/portfolio/raaja-actor-banner.png"
               alt="Raja Ojha"
-              onerror="if(!this.dataset.rawTried){this.dataset.rawTried='1';this.src='https://raw.githubusercontent.com/luxstudiosindia/website/main/images/lux-studios-india-complete-assets/portfolio/raaja-actor-banner.png';}else{this.onerror=null;this.src='https://placehold.co/640x480/141414/D4AF37?text=RAJA+OJHA';}"
-              class="w-full h-full object-cover object-top"
+              onerror="if(!this.dataset.rawTried){this.dataset.rawTried='1';this.src='https://raw.githubusercontent.com/luxstudiosindia/website/main/images/lux-studios-india-complete-assets/portfolio/raaja-actor-banner.png';}else{this.onerror=null;this.src='https://placehold.co/1200x480/141414/D4AF37?text=RAJA+OJHA';}"
+              class="w-full h-auto max-h-[520px] object-contain"
             />
           </div>
         </div>
